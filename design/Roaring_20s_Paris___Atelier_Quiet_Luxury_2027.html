@@ -1,0 +1,766 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roaring 20s Paris — Atelier Quiet Luxury 2027</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="eee0c32c85560341===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'espresso': '#1C1917',
+        'burgundy': '#5A232B',
+        'champagne': '#B8965A',
+        'ivory': '#FAF7F2',
+        'success': '#5E8B68',
+        'warning': '#B8965A',
+        'light-primary': '#1C1917',
+        'light-on-primary': '#FAF7F2',
+        'light-primary-container': '#EDE6DA',
+        'light-on-primary-container': '#1C1917',
+        'light-secondary': '#8C6D3B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F2ECE1',
+        'light-on-secondary-container': '#5C4724',
+        'light-tertiary': '#5A232B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F4EAEA',
+        'light-on-tertiary-container': '#5A232B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF7F2',
+        'light-on-background': '#1C1917',
+        'light-surface': '#FAF7F2',
+        'light-surface-dim': '#EAE2D6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2ECE1',
+        'light-surface-container': '#EAE2D6',
+        'light-surface-container-high': '#E2D8C9',
+        'light-surface-container-highest': '#D8CCB9',
+        'light-on-surface': '#1C1917',
+        'light-surface-variant': '#EAE2D6',
+        'light-on-surface-variant': '#575049',
+        'light-outline': '#8C8378',
+        'light-outline-variant': '#DDD4C6',
+        'light-inverse-surface': '#1C1917',
+        'light-inverse-on-surface': '#FAF7F2',
+        'light-inverse-primary': '#D4B47A',
+        'dark-primary': '#D4B47A',
+        'dark-on-primary': '#1C1917',
+        'dark-primary-container': '#2C2724',
+        'dark-on-primary-container': '#FAF7F2',
+        'dark-secondary': '#D4B47A',
+        'dark-on-secondary': '#1C1917',
+        'dark-secondary-container': '#3B3329',
+        'dark-on-secondary-container': '#F2ECE1',
+        'dark-tertiary': '#9CD4A6',
+        'dark-on-tertiary': '#00391A',
+        'dark-tertiary-container': '#003B1B',
+        'dark-on-tertiary-container': '#B7F0C1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161412',
+        'dark-on-background': '#F2ECE1',
+        'dark-surface': '#161412',
+        'dark-surface-dim': '#12100E',
+        'dark-surface-bright': '#38332E',
+        'dark-surface-container-lowest': '#100E0C',
+        'dark-surface-container-low': '#1E1B18',
+        'dark-surface-container': '#26221E',
+        'dark-surface-container-high': '#302B26',
+        'dark-surface-container-highest': '#3A342E',
+        'dark-on-surface': '#F2ECE1',
+        'dark-surface-variant': '#453E37',
+        'dark-on-surface-variant': '#CEC5B8',
+        'dark-outline': '#968D81',
+        'dark-outline-variant': '#453E37',
+        'dark-inverse-surface': '#F2ECE1',
+        'dark-inverse-on-surface': '#1C1917',
+        'dark-inverse-primary': '#8C6D3B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Voltaire"', 'sans-serif'],
+        'body': ['"Voltaire"', 'sans-serif'],
+        'label': ['"Voltaire"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..700;1,5..1200,400..600&amp;family=Voltaire&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .liquid-glass-header {
+      background: linear-gradient(135deg, rgba(250, 247, 242, 0.84) 0%, rgba(255, 255, 255, 0.74) 50%, rgba(250, 247, 242, 0.82) 100%);
+      box-shadow: 0 8px 30px -10px rgba(28, 25, 23, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1), background 280ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .liquid-glass-header.is-scrolled {
+      opacity: 0.82;
+    }
+    .liquid-glass-header.is-scrolled:hover,
+    .liquid-glass-header.is-scrolled:focus-within {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-light-on-surface font-body antialiased selection:bg-espresso selection:text-ivory">
+  <div class="min-h-screen flex flex-col bg-ivory relative">
+
+    <!-- QUIET LUXURY LIQUID GLASS HEADER -->
+    <div class="sticky top-4 z-40 px-gutter-xl pointer-events-none">
+      <header id="liquid-header" class="liquid-glass-header pointer-events-auto max-w-6xl mx-auto h-14 px-5 rounded-full backdrop-blur-2xl backdrop-saturate-150 border border-light-outline-variant flex items-center justify-between gap-6">
+        <a href="#atelier-top" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-espresso rounded-full">
+          <svg class="w-6 h-4 text-espresso shrink-0" viewBox="0 0 40 24" fill="none" aria-hidden="true">
+            <path d="M20 22L4 12M20 22L9 6M20 22L15 3M20 22V2M20 22L25 3M20 22L31 6M20 22L36 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+            <path d="M6 15C10 9 15 6 20 6C25 6 30 9 34 15" stroke="#B8965A" stroke-width="1.2" stroke-linecap="round"></path>
+          </svg>
+          <span class="flex items-center gap-2">
+            <span class="font-display text-title-lg text-espresso tracking-wide" data-design-text-token="title-lg">ROARING 20s</span>
+            <span class="hidden sm:inline font-label text-label-md text-light-secondary uppercase tracking-widest" data-design-text-token="label-md">Paris</span>
+          </span>
+        </a>
+
+        <nav aria-label="Univers de l&#39;atelier" class="hidden lg:flex items-center gap-1">
+          <button type="button" data-lens="all" aria-pressed="true" class="lens-btn px-3.5 py-1.5 rounded-full bg-espresso text-ivory font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Tout l&#39;atelier</span>
+          </button>
+          <button type="button" data-lens="horlogerie" aria-pressed="false" class="lens-btn px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-espresso hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Horlogerie</span>
+          </button>
+          <button type="button" data-lens="flamme" aria-pressed="false" class="lens-btn px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-espresso hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Flamme &amp; Plume</span>
+          </button>
+          <button type="button" data-lens="cadeaux" aria-pressed="false" class="lens-btn px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-espresso hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Cadeaux</span>
+          </button>
+          <button type="button" data-lens="gravure" aria-pressed="false" class="lens-btn px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-espresso hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Gravure</span>
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <span id="context-badge" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm border border-light-outline-variant tabular-nums" data-design-text-token="mono-sm">312 créations</span>
+          <a href="#coffret-exhibit" aria-label="Coffret" class="h-9 px-4 rounded-full bg-espresso text-ivory flex items-center gap-2 hover:bg-light-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-champagne" aria-hidden="true">shopping_bag</span>
+            <span id="bag-count" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2</span>
+          </a>
+        </div>
+      </header>
+    </div>
+
+    <!-- SUNLIT ALABASTER EDITORIAL GALLERY -->
+    <main id="atelier-top" class="flex-1 max-w-6xl w-full mx-auto px-gutter-xl pt-gutter-xl pb-16 flex flex-col gap-section">
+
+      <!-- STAGE 1: DÉCOUVERTE GLOBALE — Airy Parisian Editorial Opening + Asymmetric Museum Bento -->
+      <section aria-label="Exposition de l&#39;atelier" class="grid grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Row 1 Left (6 Cols): Borderless Sunlit Ivory Editorial Manifesto -->
+        <div class="col-span-12 lg:col-span-6 py-gutter-lg pr-0 lg:pr-gutter-xl flex flex-col justify-between gap-8 border-b border-light-outline-variant lg:border-b-0">
+          <div class="flex flex-col gap-5">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums tracking-wider" data-design-text-token="mono-sm">48.8698° N · RUE SAINT-HONORÉ</span>
+              <span class="h-px w-12 bg-champagne"></span>
+              <span class="font-label text-label-md text-light-on-surface-variant uppercase tracking-widest" data-design-text-token="label-md">Maison Fondée à Paris</span>
+            </div>
+            <h1 class="font-display text-display-lg font-bold text-espresso text-balance" data-design-text-token="display-lg">
+              L&#39;art de l&#39;objet, pensé pour <em class="italic text-burgundy font-semibold">durer.</em>
+            </h1>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-lg" data-design-text-token="body-lg">
+              Plus de 300 montres à gousset, briquets guillochés, plumes et flasques gravées à la pointe diamant. Flânez librement ou confiez votre recherche à notre Personal Shopper.
+            </p>
+          </div>
+
+          <!-- Restrained Quiet Luxury Actions & Discreet Index -->
+          <div class="flex flex-col gap-5 pt-6 border-t border-light-outline-variant">
+            <div class="flex flex-wrap items-center gap-4">
+              <a href="#pieces-exhibit" class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-espresso text-ivory font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Parcourir l&#39;exposition</span>
+                <span class="material-symbols-outlined text-title-md text-champagne" aria-hidden="true">arrow_downward</span>
+              </a>
+              <button type="button" id="focus-shopper" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-light-surface-container-low text-espresso border border-light-outline-variant hover:border-champagne font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-champagne" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-lg">Conseil privé</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-light-on-surface-variant">
+              <a href="#exploration-bento" class="font-label text-label-md hover:text-espresso transition-colors" data-design-text-token="label-md">01 · Horlogerie</a>
+              <span class="text-champagne" aria-hidden="true">·</span>
+              <a href="#exploration-bento" class="font-label text-label-md hover:text-espresso transition-colors" data-design-text-token="label-md">02 · Flamme &amp; Plume</a>
+              <span class="text-champagne" aria-hidden="true">·</span>
+              <a href="#atelier-gravure" class="font-label text-label-md hover:text-espresso transition-colors" data-design-text-token="label-md">03 · Gravure Paris</a>
+              <span class="text-champagne" aria-hidden="true">·</span>
+              <a href="#coffret-exhibit" class="font-label text-label-md hover:text-espresso transition-colors" data-design-text-token="label-md">04 · Coffrets</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 1 Right (6 Cols): Sculptural Flagship Piece (Opéra Squelette) -->
+        <article data-lens-item="horlogerie gravure" class="masonry-tile col-span-12 lg:col-span-6 group relative rounded-xl overflow-hidden bg-espresso min-h-96 flex flex-col justify-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0cDXK2_wnH-JFGIu5YLoZeuAEICwvHksmZrvdHhYF4wrGQ4GI3b3MGtqZtNMkOAE_xsLbJRePuyFbbPndaMHS-jGPg-YxX8ax2UsQOr-cEF6c_RWiR-vgF6Z1arTBdLh_H1XnLQrB2_UulHafz4TmN1R5kZ7-ZiF0w9KWaEtTUW9bpzVrqHvgHFOfZKh6wadZlNYy7TcXJ_wtrmxmaCfli957ifAoi0P8ZYkS6K7dnvfW7ATYG9KWQm37iA" alt="Montre à gousset Opéra Squelette" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="33139447a89cdb62===../../images/bento_pocket_watch.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/70 to-transparent"></div>
+          <div class="relative p-gutter-xl flex items-end justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-dark-secondary uppercase tracking-widest" data-design-text-token="label-md">Pièce Signature · 114 Réf.</span>
+              <h2 class="font-display text-display-md font-semibold text-ivory" data-design-text-token="display-md">Opéra Squelette</h2>
+              <span class="font-mono text-mono-sm text-ivory tabular-nums" data-design-text-token="mono-sm">189 € · Calibre apparent &amp; chaîne Albert</span>
+            </div>
+            <button type="button" aria-label="Retenir Opéra Squelette" data-piece="Opéra Squelette" class="add-bag w-11 h-11 rounded-full bg-ivory text-espresso hover:bg-champagne flex items-center justify-center shrink-0 transition-colors duration-state-change shadow-md">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Row 2 (12 Cols): Asymmetric 3-Column Museum Rhythm -->
+        <!-- Col 1 (4 Cols): Warm Sandstone Art d'Offrir -->
+        <div id="exploration-bento" data-lens-item="cadeaux" class="masonry-tile col-span-12 lg:col-span-4 rounded-xl bg-light-surface-container-low p-gutter-lg flex flex-col justify-between gap-5 border border-light-outline-variant">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="font-label text-label-md text-light-on-surface-variant uppercase tracking-widest" data-design-text-token="label-md">Art d&#39;Offrir</span>
+              <h2 class="font-headline text-headline-lg font-semibold text-espresso mt-1" data-design-text-token="headline-lg">Offrir selon l&#39;instant</h2>
+            </div>
+            <span class="material-symbols-outlined text-headline-md text-champagne" aria-hidden="true">redeem</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Choisissez une attention : la sélection s&#39;ajuste en douceur parmi nos 312 créations.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-occasion="Cadeau 50 ans · 18 réf." class="occasion-chip px-3.5 py-1.5 rounded-full bg-ivory hover:bg-espresso text-espresso hover:text-ivory border border-light-outline-variant font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">50 ans</button>
+            <button type="button" data-occasion="Mariage · 24 réf." class="occasion-chip px-3.5 py-1.5 rounded-full bg-ivory hover:bg-espresso text-espresso hover:text-ivory border border-light-outline-variant font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Témoin &amp; Mariage</button>
+            <button type="button" data-occasion="Collection · 14 réf." class="occasion-chip px-3.5 py-1.5 rounded-full bg-ivory hover:bg-espresso text-espresso hover:text-ivory border border-light-outline-variant font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Collectionneur</button>
+            <button type="button" data-occasion="Sous 120 € · 48 réf." class="occasion-chip px-3.5 py-1.5 rounded-full bg-ivory hover:bg-espresso text-espresso hover:text-ivory border border-light-outline-variant font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Moins de 120 €</button>
+          </div>
+        </div>
+
+        <!-- Col 2 (4 Cols): Stacked Flamme & Écriture -->
+        <div class="col-span-12 sm:col-span-6 lg:col-span-4 flex flex-col gap-gutter-lg">
+          <article data-lens-item="flamme gravure" class="masonry-tile flex-1 group relative rounded-xl overflow-hidden bg-espresso min-h-44 flex flex-col justify-end">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0iShp8fvcGhMqy4tz1riK1uwoZTX7yxogLlMiq6gXizQevqn2oLRw93FPZsq7NWa3jtj15BbNdjkQ3leRFwz7bXE07jHdfBzHddsetuQwX05LqVr_KDs1G7NUMiKyXNXb5zYr_Q-3zjr3qBLZY-nPpeJZDjHJ_mmpXm-aFpUEdbx9nIiwGIVs1MYYzpTm_dFhY6gwX_RG8z1CGzu6VUVICQyBJv7RmZ4zOs3Xf2KtUSseBGwBY_n5" alt="Briquet Héritage" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="e914c3c50c705126===../../images/bento_lighter.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/60 to-transparent"></div>
+            <div class="relative p-gutter-md flex items-end justify-between gap-2">
+              <div>
+                <span class="font-label text-label-md text-dark-secondary uppercase" data-design-text-token="label-md">Flamme · 58 Réf.</span>
+                <h2 class="font-headline text-headline-md font-semibold text-ivory" data-design-text-token="headline-md">Briquet Héritage</h2>
+                <span class="font-mono text-mono-sm text-ivory tabular-nums" data-design-text-token="mono-sm">89 €</span>
+              </div>
+              <button type="button" aria-label="Retenir Briquet Héritage" data-piece="Briquet Héritage" class="add-bag w-9 h-9 rounded-full bg-ivory text-espresso hover:bg-champagne flex items-center justify-center shrink-0 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+
+          <article data-lens-item="flamme" class="masonry-tile flex-1 group relative rounded-xl overflow-hidden bg-espresso min-h-44 flex flex-col justify-end">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVZW_4SXTTaLMJgq7ShiOs2qJBFBRMKSKdZsn8lHDD2pzZnotHTwoNVW1mdW1Td3sQ58MJIyACttYFez6t4sB3j2MHFFjPc48ZLeWYhVYVuXaq9kheEwJDRJqM1QO_a2XMedSMyUav1M7nMc59Ch7F0HdoxuZTJw_AauI42k7yPlT_yZcsa5WVyusIGippwQmaltQFm6pTh2ljfplRHS4ClTWTI0rErDLzCDrpN_KC9PcQWfV6ZAdXaZ957A" alt="Stylo Plume Montparnasse" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="7fd3a3161fab7d9f===../../images/bento_fountain_pen.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/60 to-transparent"></div>
+            <div class="relative p-gutter-md flex items-end justify-between gap-2">
+              <div>
+                <span class="font-label text-label-md text-dark-secondary uppercase" data-design-text-token="label-md">Écriture · 42 Réf.</span>
+                <h2 class="font-headline text-headline-md font-semibold text-ivory" data-design-text-token="headline-md">Montparnasse</h2>
+                <span class="font-mono text-mono-sm text-ivory tabular-nums" data-design-text-token="mono-sm">129 €</span>
+              </div>
+              <button type="button" aria-label="Retenir Stylo Montparnasse" data-piece="Stylo Montparnasse" class="add-bag w-9 h-9 rounded-full bg-ivory text-espresso hover:bg-champagne flex items-center justify-center shrink-0 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Col 3 (4 Cols): Stacked Voyage & Accessoires -->
+        <div class="col-span-12 sm:col-span-6 lg:col-span-4 flex flex-col gap-gutter-lg">
+          <article data-lens-item="gravure" class="masonry-tile flex-1 group relative rounded-xl overflow-hidden bg-espresso min-h-44 flex flex-col justify-end">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAKfx89kigecYLyKKokVgXLrUcJ0EvbgwXjhCLMvCWwPtjQGbufSHB_ROlOWqBEl4gK3cGARWoRwWB2Yg8OdCgWjfwvTmpOT9578GywS8tMM2ACmSLOZklLNFy_LVKPSlzPxJAnuVlYlrVHl6g7hwVSQ4N-KhR8a0r05ePUCiEiAjLqvR9yVQs8rrtjlxocSvkgjaXZI8bNacT1Jj2EBcm4vjfC8nnY-6OjwQDeeWPN_Fod80WV" alt="Flasque Saint-Germain" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="d116aa647c424787===../../images/bento_flask.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/60 to-transparent"></div>
+            <div class="relative p-gutter-md flex items-end justify-between gap-2">
+              <div>
+                <span class="font-label text-label-md text-dark-secondary uppercase" data-design-text-token="label-md">Voyage · 38 Réf.</span>
+                <h2 class="font-headline text-headline-md font-semibold text-ivory" data-design-text-token="headline-md">Flasque Saint-Germain</h2>
+                <span class="font-mono text-mono-sm text-ivory tabular-nums" data-design-text-token="mono-sm">95 € · Cuir sellier</span>
+              </div>
+              <button type="button" aria-label="Retenir Flasque Saint-Germain" data-piece="Flasque Saint-Germain" class="add-bag w-9 h-9 rounded-full bg-ivory text-espresso hover:bg-champagne flex items-center justify-center shrink-0 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+
+          <article data-lens-item="horlogerie" class="masonry-tile flex-1 group relative rounded-xl overflow-hidden bg-espresso min-h-44 flex flex-col justify-end">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxPpOwh33aRiZR43R-TGTJyVatPjKP4ancUCmGNcPtEOa5dWLsrjJdco1iqsvRdC57uARAQDySoEJf4yXP9CXQSwgSaXgPSoC9A_QjlgxVeikVXmWX3bsDq9-U9XT-DZ-FNdoTkb1y32aXWQKZXQ8rsWDNtQGG5-bWgsw7TOYMCNmOIIHklsLkm7lgw_KmAMqf9bha8cUgO0EG48mXb6DRnkxr2A5SCroz8AL12-kZc65vq-IVuX1FeARl6Q" alt="Accessoires 1920" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="20833ef677c43f25===../../images/bento_accessories.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/60 to-transparent"></div>
+            <div class="relative p-gutter-md flex items-end justify-between gap-2">
+              <div>
+                <span class="font-label text-label-md text-dark-secondary uppercase" data-design-text-token="label-md">Détails · 60 Réf.</span>
+                <h2 class="font-headline text-headline-md font-semibold text-ivory" data-design-text-token="headline-md">Accessoires 1920</h2>
+                <span class="font-mono text-mono-sm text-ivory tabular-nums" data-design-text-token="mono-sm">35 € – 69 €</span>
+              </div>
+              <button type="button" aria-label="Retenir Accessoires 1920" data-piece="Duo Albert &amp; Onyx" class="add-bag w-9 h-9 rounded-full bg-ivory text-espresso hover:bg-champagne flex items-center justify-center shrink-0 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- STAGE 3: AFFINAGE — Airy Borderless Product Curation -->
+      <section id="pieces-exhibit" aria-labelledby="pieces-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-light-outline-variant pb-4">
+          <div>
+            <span class="font-label text-label-md text-light-secondary uppercase tracking-widest" data-design-text-token="label-md">Sélection Affinée</span>
+            <h2 id="pieces-heading" class="font-display text-display-md font-semibold text-espresso mt-1" data-design-text-token="display-md">Pièces de caractère</h2>
+          </div>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Gravure pointe diamant offerte sur chaque création</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-gutter-lg items-start">
+          <article class="col-span-12 lg:col-span-5 flex flex-col gap-3 group">
+            <div class="relative h-72 rounded-xl overflow-hidden bg-espresso">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAt0DzPluumIz-awxPuIAbZh21zQNj69bd11EPx-IFiLfZRhT_Ny0yNeuvw-8V395tMAMU6iCtfLYl2-U0wmGmfm-7muNU-_6CQFV5Gv_LgMO_HypYJHZZCowqaeJJ-IQMGYG0ri6eLf2Pk232zljnd9kG7PrnF8aomqKYevvmC4aWcUnAeR0YXAX4oD34nDj2UV0nXIv9B0-QypU8nSUVvbP22MUQ7QxmufHKeQ2u82yLktMU8KUXgr8o" alt="Coffret Opéra et Chaîne Albert" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="063ca09851d164a2===../../images/coffret_prestige.jpg">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-ivory/95 text-espresso font-label text-label-md" data-design-text-token="label-md">Écrin Prêt à Offrir</span>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <h3 class="font-headline text-headline-md text-espresso" data-design-text-token="headline-md">Coffret Opéra &amp; Chaîne Albert</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Acajou, velours et sceau de cire.</p>
+              </div>
+              <span class="font-mono text-mono-sm text-espresso tabular-nums shrink-0" data-design-text-token="mono-sm">214 €</span>
+            </div>
+          </article>
+
+          <article class="col-span-6 lg:col-span-3 flex flex-col gap-3 group">
+            <div class="relative h-72 rounded-xl overflow-hidden bg-espresso">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB0cDXK2_wnH-JFGIu5YLoZeuAEICwvHksmZrvdHhYF4wrGQ4GI3b3MGtqZtNMkOAE_xsLbJRePuyFbbPndaMHS-jGPg-YxX8ax2UsQOr-cEF6c_RWiR-vgF6Z1arTBdLh_H1XnLQrB2_UulHafz4TmN1R5kZ7-ZiF0w9KWaEtTUW9bpzVrqHvgHFOfZKh6wadZlNYy7TcXJ_wtrmxmaCfli957ifAoi0P8ZYkS6K7dnvfW7ATYG9KWQm37iA" alt="Palais Royal Lépine" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="33139447a89cdb62===../../images/bento_pocket_watch.jpg">
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-headline text-title-lg text-espresso" data-design-text-token="title-lg">Palais Royal Lépine</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-balance" data-design-text-token="body-md">Bronze satiné 44 mm</p>
+              </div>
+              <span class="font-mono text-mono-sm text-espresso tabular-nums shrink-0" data-design-text-token="mono-sm">149 €</span>
+            </div>
+          </article>
+
+          <article class="col-span-6 lg:col-span-4 flex flex-col gap-3 group">
+            <div class="relative h-72 rounded-xl overflow-hidden bg-espresso">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1Kd8wpu5euW7Oi31_gWGlhs5wvkCZgrs2yQSmclmP_1HCQIMtMtRydtrmtTPJXZbWPvIFGiUmUZ8qstn-NQqIjkGqwF3rKmRxLYCaXshSWHTKLitwpWzAi_mekGMNzbQBWk-Oq7VWxCkS4SmwzHCmO5IpIjld7R9NfCJsQhrFDXFYMWuC9L9ZjSy-wZ2Xu-9MQT2r2biJwGNVQKf3JUbbJQ4hdfQQ1rdP8nni0bafXqUbtrY" alt="Cadeaux scellés" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter" data-stitch-original-src="3bcafd053b4bb34e===../../images/bento_gifts.jpg">
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-light-surface-container-low text-espresso font-label text-label-md" data-design-text-token="label-md">Atelier Paris</span>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="font-headline text-title-lg text-espresso" data-design-text-token="title-lg">Sceau &amp; Coffret Sur-Mesure</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Ruban de satin &amp; cire</p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-secondary shrink-0" data-design-text-token="mono-sm">Offert</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- STAGE 4: APPROFONDISSEMENT — Sunlit Engraving Atelier -->
+      <section id="atelier-gravure" aria-labelledby="gravure-heading" class="grid grid-cols-12 gap-gutter-lg items-center">
+        <div class="col-span-12 lg:col-span-7 relative rounded-xl overflow-hidden min-h-96 bg-espresso">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAuIQNVFvg_B4HBJq0EcuN6JBiZFy_UqzHDB39jTue7ZoBhFEcbetrzi6s-_li2rp0MbcxnQo-f8avvCsbkbCBSQnu2Vpg8jmwrbCJTHSL6xoj_ZVXNRgfGvYsFypWzhmC7N5foCnnIbZ0pCQkIcQnCzXma3XQ7nkjop9eIZs1oTCUpqzGpMvODr53f4hLAPJ_LJ9p51qUliW4-VcyS3YlVEfM0yGWibP1QZhS0r_mmPQvt7rA7YXXAs9K2Uw" alt="Gravure au diamant sur laiton doré" class="w-full h-full object-cover min-h-96" data-stitch-original-src="4ad6be89bd3996df===../../images/atelier_engraving.jpg">
+          <div class="absolute inset-0 bg-gradient-to-t from-espresso/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl bg-espresso/80 backdrop-blur-xl border border-champagne/30 flex items-center justify-between">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-dark-secondary uppercase" data-design-text-token="label-md">Aperçu sur <span id="target-piece">Opéra Squelette</span></span>
+              <span id="live-monogram" class="font-display text-display-md text-ivory italic" data-design-text-token="display-md">R.M. · 1976</span>
+            </div>
+            <span class="font-mono text-mono-sm text-ivory" data-design-text-token="mono-sm">Pointe diamant · 48h</span>
+          </div>
+        </div>
+
+        <div class="col-span-12 lg:col-span-5 flex flex-col gap-5 p-gutter-lg rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+          <span class="font-label text-label-md text-light-on-surface-variant uppercase tracking-widest" data-design-text-token="label-md">Atelier Sur-Mesure</span>
+          <h2 id="gravure-heading" class="font-display text-display-md font-semibold text-espresso text-balance" data-design-text-token="display-md">Une pièce signée de vos initiales</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Chaque montre, briquet ou flasque reçoit un monogramme, une date ou un motif gravé au diamant avant expédition sous 48h.
+          </p>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-mono="R.M. · 1976" class="mono-preset px-4 py-1.5 rounded-full bg-espresso text-ivory font-display text-title-md italic">R.M. · 1976</button>
+            <button type="button" data-mono="14.02.27" class="mono-preset px-4 py-1.5 rounded-full bg-ivory border border-light-outline-variant text-espresso font-mono text-mono-sm hover:border-espresso">14.02.27</button>
+            <button type="button" data-mono="Paris · 27" class="mono-preset px-4 py-1.5 rounded-full bg-ivory border border-light-outline-variant text-espresso font-body text-body-md hover:border-espresso">Paris · 27</button>
+          </div>
+
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Votre inscription (16 caractères max.)</span>
+            <input id="mono-input" type="text" maxlength="16" value="R.M. · 1976" class="w-full px-4 py-3 rounded-full bg-ivory border border-light-outline-variant text-espresso font-body text-body-md focus:border-espresso focus:ring-1 focus:ring-espresso focus:outline-none">
+          </label>
+
+          <button type="button" class="add-bag w-full py-3.5 rounded-full bg-espresso text-ivory font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Appliquer la gravure offerte</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STAGE 5: CONVERSION — Typographic Comparator + Bespoke Coffret Composer -->
+      <section id="coffret-exhibit" aria-label="Comparaison et composition" class="grid grid-cols-12 gap-gutter-xl items-start pt-6 border-t border-light-outline-variant">
+
+        <div class="col-span-12 lg:col-span-7 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-md text-light-secondary uppercase tracking-widest" data-design-text-token="label-md">Expertise Horlogère</span>
+              <h2 class="font-display text-headline-lg font-semibold text-espresso mt-1" data-design-text-token="headline-lg">Trois calibres à la loupe</h2>
+            </div>
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Sélection libre</span>
+          </div>
+
+          <div class="grid grid-cols-4 border-b border-light-outline-variant py-3 items-center">
+            <span class="font-label text-label-md text-light-on-surface-variant uppercase" data-design-text-token="label-md">Modèle</span>
+            <span class="font-headline text-title-lg text-espresso" data-design-text-token="title-lg">Opéra</span>
+            <span class="font-headline text-title-lg text-espresso" data-design-text-token="title-lg">Concorde</span>
+            <span class="font-headline text-title-lg text-espresso" data-design-text-token="title-lg">Palais Royal</span>
+          </div>
+          <div class="grid grid-cols-4 border-b border-light-outline-variant/60 py-3 items-center">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Mouvement</span>
+            <span class="font-body text-body-md text-espresso" data-design-text-token="body-md">Squelette manuel</span>
+            <span class="font-body text-body-md text-espresso" data-design-text-token="body-md">17 rubis savonnette</span>
+            <span class="font-body text-body-md text-espresso" data-design-text-token="body-md">Quartz suisse</span>
+          </div>
+          <div class="grid grid-cols-4 border-b border-light-outline-variant/60 py-3 items-center">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Diamètre</span>
+            <span class="font-mono text-mono-sm text-espresso tabular-nums" data-design-text-token="mono-sm">47 mm</span>
+            <span class="font-mono text-mono-sm text-espresso tabular-nums" data-design-text-token="mono-sm">49 mm</span>
+            <span class="font-mono text-mono-sm text-espresso tabular-nums" data-design-text-token="mono-sm">44 mm</span>
+          </div>
+          <div class="grid grid-cols-4 py-3 items-center">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Tarif</span>
+            <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">189 €</span>
+            <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">219 €</span>
+            <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">149 €</span>
+          </div>
+        </div>
+
+        <div class="col-span-12 lg:col-span-5 rounded-xl overflow-hidden bg-light-surface-container-low flex flex-col border border-light-outline-variant">
+          <div class="relative h-44">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAt0DzPluumIz-awxPuIAbZh21zQNj69bd11EPx-IFiLfZRhT_Ny0yNeuvw-8V395tMAMU6iCtfLYl2-U0wmGmfm-7muNU-_6CQFV5Gv_LgMO_HypYJHZZCowqaeJJ-IQMGYG0ri6eLf2Pk232zljnd9kG7PrnF8aomqKYevvmC4aWcUnAeR0YXAX4oD34nDj2UV0nXIv9B0-QypU8nSUVvbP22MUQ7QxmufHKeQ2u82yLktMU8KUXgr8o" alt="Coffret Prestige Roaring 20s" class="w-full h-full object-cover" data-stitch-original-src="063ca09851d164a2===../../images/coffret_prestige.jpg">
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 to-transparent"></div>
+            <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between">
+              <h2 class="font-headline text-headline-md font-semibold text-ivory" data-design-text-token="headline-md">Composer un Coffret</h2>
+              <span id="coffret-total" class="font-mono text-title-lg text-dark-secondary tabular-nums" data-design-text-token="title-lg">224 €</span>
+            </div>
+          </div>
+          <div class="p-gutter-md flex flex-col gap-2">
+            <label class="flex items-center justify-between p-2.5 rounded-lg bg-ivory cursor-pointer border border-light-outline-variant/60">
+              <span class="flex items-center gap-2.5">
+                <input type="checkbox" checked data-price="189" class="coffret-cb rounded border-light-outline text-espresso focus:ring-espresso">
+                <span class="font-body text-body-md text-espresso" data-design-text-token="body-md">Montre Opéra Squelette</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">189 €</span>
+            </label>
+            <label class="flex items-center justify-between p-2.5 rounded-lg bg-ivory cursor-pointer border border-light-outline-variant/60">
+              <span class="flex items-center gap-2.5">
+                <input type="checkbox" checked data-price="35" class="coffret-cb rounded border-light-outline text-espresso focus:ring-espresso">
+                <span class="font-body text-body-md text-espresso" data-design-text-token="body-md">Chaîne Albert laiton doré</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">35 €</span>
+            </label>
+            <label class="flex items-center justify-between p-2.5 rounded-lg bg-ivory cursor-pointer border border-light-outline-variant/60">
+              <span class="flex items-center gap-2.5">
+                <input type="checkbox" data-price="45" class="coffret-cb rounded border-light-outline text-espresso focus:ring-espresso">
+                <span class="font-body text-body-md text-espresso" data-design-text-token="body-md">Écrin velours &amp; cire scellée</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-secondary tabular-nums" data-design-text-token="mono-sm">45 €</span>
+            </label>
+            <button type="button" class="add-bag mt-2 w-full py-3 rounded-full bg-espresso text-ivory font-label text-label-lg hover:bg-light-secondary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Valider le coffret</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LA MAISON: Parisian Chiaroscuro Story -->
+      <section aria-label="Savoir-faire parisien" class="relative rounded-xl overflow-hidden min-h-80 flex items-center bg-espresso">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBkT0Dp7NMcbcq6f2TKgb4oSl5g-5p5iLIY68jFDP1m0uR7YcISJykyXNeXDCW5Coaor61CUaeYrNl9MAGoR9kP3ipckirBxfMePF2ITE45qRM-MoBcKV7b3MOOfzqB_SzUKg4suku_nFIx1cxgL-HpM6-Bson6GMIzyvBCQWQSLUOOsWPXEi3rcBUcsGRFwl84b4SY2L-rmLXKLMbMYheFQx6lS9AqsSegW9ngVVR7Fxxw1RtcA" alt="Soirée parisienne sur les boulevards" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="8df10f2fe0f77a97===../../images/maison_paris.jpg">
+        <div class="absolute inset-0 bg-gradient-to-r from-espresso via-espresso/90 to-espresso/35"></div>
+        <div class="relative p-gutter-xl max-w-xl flex flex-col gap-4">
+          <span class="font-label text-label-md text-dark-secondary uppercase tracking-widest" data-design-text-token="label-md">La Maison · Depuis Paris</span>
+          <h2 class="font-display text-display-md font-semibold text-ivory text-balance" data-design-text-token="display-md">Objets de transmission, pensés pour durer</h2>
+          <p class="font-body text-body-lg text-ivory/90 text-pretty" data-design-text-token="body-lg">
+            Inspirée par l&#39;élégance parisienne des années 1920, la maison associe laiton massif, laque profonde, cuir pleine fleur et gravure d&#39;atelier.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- EXPANDABLE SALON PRIVÉ WORKSPACE (Warm Smoked Espresso Glass — Zero Purple) -->
+    <div id="shopper-workspace" class="hidden fixed inset-x-0 bottom-36 z-50 max-w-3xl mx-auto px-4">
+      <div class="rounded-xl bg-espresso/95 backdrop-blur-2xl border border-champagne/40 shadow-2xl p-5 flex flex-col gap-4 text-ivory">
+        <div class="flex items-center justify-between border-b border-champagne/20 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-dark-surface-container-high border border-champagne/45 flex items-center justify-center">
+              <span class="material-symbols-outlined text-body-lg text-dark-secondary" aria-hidden="true">auto_awesome</span>
+            </span>
+            <div>
+              <span class="font-headline text-title-lg text-ivory" data-design-text-token="title-lg">Personal Shopper · Salon Privé</span>
+              <p class="font-label text-label-md text-dark-secondary" data-design-text-token="label-md">Conseil sur-mesure · 312 créations</p>
+            </div>
+          </div>
+          <button type="button" id="close-workspace" aria-label="Réduire la conversation" class="w-8 h-8 rounded-full bg-dark-surface-container-high text-ivory flex items-center justify-center hover:text-dark-secondary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close_fullscreen</span>
+          </button>
+        </div>
+        <div id="chat-thread" class="flex flex-col gap-3 max-h-72 overflow-y-auto">
+          <div class="self-start max-w-xl rounded-lg bg-dark-surface-container p-3.5">
+            <p class="font-body text-body-md text-ivory" data-design-text-token="body-md">
+              Bonjour. Décrivez la personne, l&#39;occasion ou votre budget : je compose votre sélection et vous accompagne jusqu&#39;à la gravure.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SIGNATURE WARM SMOKED-GLASS PERSONAL SHOPPER COMPOSER (Zero Purple) -->
+    <aside aria-label="Personal Shopper" class="mx-auto z-30 w-full max-w-3xl px-4 pb-10 flex flex-col items-center gap-1.5">
+      <div aria-hidden="true" class="flex items-center gap-3 w-56 justify-center">
+        <span class="h-px flex-1 bg-champagne/60"></span>
+        <svg class="w-3.5 h-3.5 text-champagne" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M8 0L10.2 5.8L16 8L10.2 10.2L8 16L5.8 10.2L0 8L5.8 5.8Z"></path>
+        </svg>
+        <span class="h-px flex-1 bg-champagne/60"></span>
+      </div>
+      <div class="w-full rounded-xl bg-espresso/90 backdrop-blur-2xl border border-champagne/40 shadow-2xl p-3.5 flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-dark-surface-container-high border border-champagne/40 flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md text-dark-secondary" aria-hidden="true">auto_awesome</span>
+          </div>
+          <input id="composer-input" type="text" placeholder="Parlez-moi de la personne, de l&#39;occasion ou de votre budget…" aria-label="Discuter avec le Personal Shopper" class="flex-1 bg-transparent border-none text-ivory placeholder-dark-outline font-body text-body-lg focus:ring-0 focus:outline-none">
+          <button type="button" id="toggle-workspace" aria-label="Ouvrir le Salon Privé" class="w-9 h-9 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant hover:text-ivory flex items-center justify-center shrink-0 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_full</span>
+          </button>
+          <button type="button" id="send-prompt" aria-label="Envoyer" class="w-10 h-10 rounded-full bg-champagne text-espresso hover:bg-ivory flex items-center justify-center shrink-0 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pl-12">
+          <button type="button" data-starter="Je cherche un cadeau pour les 50 ans de mon père autour de 180 €" class="starter-chip px-3 py-1 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-secondary font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Trouver un cadeau</span>
+          </button>
+          <button type="button" data-starter="Je souhaite personnaliser un objet avec une gravure" class="starter-chip px-3 py-1 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-secondary font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Personnaliser un objet</span>
+          </button>
+          <button type="button" data-starter="Quelles pièces proposez-vous autour de 120 € ?" class="starter-chip px-3 py-1 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-secondary font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Selon mon budget</span>
+          </button>
+          <button type="button" data-starter="Comparer vos montres à gousset" class="starter-chip px-3 py-1 rounded-full bg-dark-surface-container-high text-dark-on-surface-variant hover:text-dark-secondary font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Comparer calibres</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      var bagCountEl = document.getElementById('bag-count');
+      var contextBadge = document.getElementById('context-badge');
+      var targetPiece = document.getElementById('target-piece');
+      var bagCount = 2;
+
+      document.querySelectorAll('.add-bag').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          bagCount += 1;
+          bagCountEl.textContent = String(bagCount);
+          var p = btn.getAttribute('data-piece');
+          if (p) {
+            targetPiece.textContent = p;
+            contextBadge.textContent = p;
+          }
+        });
+      });
+
+      var monoPreview = document.getElementById('live-monogram');
+      var monoInput = document.getElementById('mono-input');
+      document.querySelectorAll('.mono-preset').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = btn.getAttribute('data-mono');
+          monoInput.value = val;
+          monoPreview.textContent = val;
+        });
+      });
+      if (monoInput) {
+        monoInput.addEventListener('input', function () {
+          monoPreview.textContent = monoInput.value || 'R.M.';
+        });
+      }
+
+      var coffretTotal = document.getElementById('coffret-total');
+      var checkboxes = document.querySelectorAll('.coffret-cb');
+      function updateCoffret() {
+        var total = 0;
+        checkboxes.forEach(function (cb) {
+          if (cb.checked) total += Number(cb.getAttribute('data-price') || 0);
+        });
+        coffretTotal.textContent = total + ' €';
+      }
+      checkboxes.forEach(function (cb) {
+        cb.addEventListener('change', updateCoffret);
+      });
+
+      document.querySelectorAll('.lens-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var lens = btn.getAttribute('data-lens');
+          document.querySelectorAll('.lens-btn').forEach(function (b) {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-espresso', 'text-ivory');
+            b.classList.add('text-light-on-surface-variant');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.add('bg-espresso', 'text-ivory');
+          btn.classList.remove('text-light-on-surface-variant');
+
+          document.querySelectorAll('.masonry-tile').forEach(function (tile) {
+            var cats = tile.getAttribute('data-lens-item') || '';
+            if (lens === 'all' || cats.indexOf(lens) !== -1) {
+              tile.classList.remove('hidden');
+            } else {
+              tile.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      var workspace = document.getElementById('shopper-workspace');
+      var toggleBtn = document.getElementById('toggle-workspace');
+      var closeBtn = document.getElementById('close-workspace');
+      var composerInput = document.getElementById('composer-input');
+      var chatThread = document.getElementById('chat-thread');
+      var focusShopper = document.getElementById('focus-shopper');
+
+      if (focusShopper && composerInput) {
+        focusShopper.addEventListener('click', function () {
+          workspace.classList.remove('hidden');
+          composerInput.focus();
+        });
+      }
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', function () {
+          workspace.classList.toggle('hidden');
+        });
+      }
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+          workspace.classList.add('hidden');
+        });
+      }
+
+      document.querySelectorAll('.starter-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          composerInput.value = chip.getAttribute('data-starter');
+          workspace.classList.remove('hidden');
+          composerInput.focus();
+        });
+      });
+
+      document.querySelectorAll('.occasion-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          contextBadge.textContent = chip.getAttribute('data-occasion');
+          workspace.classList.remove('hidden');
+        });
+      });
+
+      document.getElementById('send-prompt').addEventListener('click', function () {
+        var text = composerInput.value.trim();
+        workspace.classList.remove('hidden');
+        if (!text) return;
+        var userBubble = document.createElement('div');
+        userBubble.className = 'self-end max-w-lg rounded-lg bg-espresso border border-champagne/40 px-4 py-2.5';
+        userBubble.innerHTML = '<p class="font-body text-body-md text-ivory"></p>';
+        userBubble.querySelector('p').textContent = text;
+        chatThread.appendChild(userBubble);
+
+        var replyBubble = document.createElement('div');
+        replyBubble.className = 'self-start max-w-xl rounded-lg bg-dark-surface-container p-3.5';
+        replyBubble.innerHTML = '<p class="font-body text-body-md text-ivory"></p>';
+        replyBubble.querySelector('p').textContent = 'Très bien. J\'ai mis en lumière nos pièces correspondantes sur la galerie et préparé une suggestion de gravure à l\'atelier.';
+        chatThread.appendChild(replyBubble);
+        composerInput.value = '';
+        chatThread.scrollTop = chatThread.scrollHeight;
+      });
+
+      if (composerInput) {
+        composerInput.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            document.getElementById('send-prompt').click();
+          }
+        });
+      }
+
+      var liquidHeader = document.getElementById('liquid-header');
+      if (liquidHeader) {
+        window.addEventListener('scroll', function () {
+          if (window.scrollY > 48) {
+            liquidHeader.classList.add('is-scrolled');
+          } else {
+            liquidHeader.classList.remove('is-scrolled');
+          }
+        }, { passive: true });
+      }
+    })();
+  </script>
+
+
+</body></html>

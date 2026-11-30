@@ -1,0 +1,6 @@
+{
+  "name": "Roaring 20s Paris — Atelier Quiet Luxury",
+  "description": "Maison parisienne d'horlogerie à gousset, briquets guillochés, plumes et gravure sur-mesure à la pointe diamant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
