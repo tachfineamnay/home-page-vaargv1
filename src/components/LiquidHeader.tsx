@@ -1,6 +1,13 @@
 import { LENS_OPTIONS, LensCategory } from '../data/atelierCatalog';
+import { MaisonMark } from '../design-system';
 
-export type AppPage = 'atelier' | 'salon-prive' | 'coffre-archives' | 'produit-detail' | 'mon-coffret';
+export type AppPage =
+  | 'atelier'
+  | 'salon-prive'
+  | 'coffre-archives'
+  | 'produit-detail'
+  | 'mon-coffret'
+  | 'design-system';
 
 interface LiquidHeaderProps {
   activePage: AppPage;
@@ -61,25 +68,7 @@ export function LiquidHeader({
           onClick={() => onNavigatePage('atelier', 'atelier-top')}
           className="flex items-center gap-2 lg:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-espresso rounded-full shrink-0 cursor-pointer"
         >
-          <svg
-            className="w-5 h-3.5 lg:w-6 lg:h-4 text-espresso shrink-0"
-            viewBox="0 0 40 24"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M20 22L4 12M20 22L9 6M20 22L15 3M20 22V2M20 22L25 3M20 22L31 6M20 22L36 12"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-            />
-            <path
-              d="M6 15C10 9 15 6 20 6C25 6 30 9 34 15"
-              stroke="#B8965A"
-              strokeWidth="1.2"
-              strokeLinecap="round"
-            />
-          </svg>
+          <MaisonMark />
           <span className="flex items-center gap-2 whitespace-nowrap">
             <span className="font-display text-title-md lg:text-title-lg text-espresso tracking-wide">
               ROARING 20s
@@ -236,6 +225,42 @@ export function LiquidHeader({
               Mon Coffret
             </span>
           </nav>
+        ) : activePage === 'design-system' ? (
+          <nav aria-label="Navigation Design System" className="hidden lg:flex items-center gap-1">
+            <button
+              type="button"
+              onClick={() => onNavigatePage('atelier', 'atelier-top')}
+              className="px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-espresso hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Tout l&apos;atelier
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigatePage('salon-prive')}
+              className="px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-espresso hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Salon Privé
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigatePage('coffre-archives')}
+              className="px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-espresso hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              Coffre d&apos;Archives
+            </button>
+            <span
+              aria-current="page"
+              className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-espresso text-ivory font-label text-label-md whitespace-nowrap shrink-0"
+            >
+              <span
+                className="material-symbols-outlined text-body-md text-champagne"
+                aria-hidden="true"
+              >
+                palette
+              </span>
+              <span>Design System</span>
+            </span>
+          </nav>
         ) : (
           <nav aria-label="Univers de l'atelier" className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {LENS_OPTIONS.map((option) => {
@@ -309,6 +334,8 @@ export function LiquidHeader({
                   ? '50 ans · ~220 €'
                   : activePage === 'coffre-archives'
                   ? '18 pièces numérotées'
+                  : activePage === 'design-system'
+                  ? 'v2027.1 · Tokens & UI'
                   : contextBadge}
               </span>
             )}

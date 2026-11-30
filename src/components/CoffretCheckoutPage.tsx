@@ -1,6 +1,13 @@
 import { useState } from 'react';
 import { ALL_PIECES, BagItem, IMAGES } from '../data/atelierCatalog';
-import { AtelierImage } from './AtelierImage';
+import {
+  AtelierChoiceControl,
+  AtelierEmptyState,
+  AtelierImage,
+  AtelierSuccessState,
+  AtelierTextarea,
+  Button,
+} from '../design-system';
 
 type DeliveryMode = 'courier' | 'boutique';
 
@@ -82,66 +89,35 @@ export function CoffretCheckoutPage({
       </div>
 
       {confirmedRef ? (
-        <section
-          aria-label="Confirmation de commande"
-          className="rounded-xl bg-light-surface-container-low border border-champagne/60 p-gutter-xl max-w-2xl mx-auto w-full flex flex-col items-center text-center gap-4 my-6"
-        >
-          <span className="w-12 h-12 rounded-full bg-espresso text-champagne flex items-center justify-center">
-            <span className="material-symbols-outlined text-headline-md" aria-hidden="true">
-              verified
-            </span>
-          </span>
-          <span className="font-mono text-mono-sm text-light-secondary uppercase tracking-widest">
-            Dossier {confirmedRef.orderNumber} ·{' '}
-            {deliveryMode === 'courier' ? 'Coursier Paris 48h' : 'Retrait Rue Saint-Honoré'}
-          </span>
-          <h2 className="font-display text-display-md font-semibold text-espresso">
-            Dossier d&apos;atelier enregistré
-          </h2>
-          <p className="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-lg">
-            Vos {confirmedRef.count} création{confirmedRef.count > 1 ? 's' : ''} (
-            {confirmedRef.total} €) seront gravées au monogramme « {activeMonogram || 'R.M.'} » et
-            accompagnées de votre mot calligraphié sous écrin scellé.
-          </p>
-          {giftNote.trim() && (
-            <blockquote className="rounded-xl bg-ivory border border-light-outline-variant px-5 py-3 font-display italic text-title-md text-espresso max-w-md">
-              « {giftNote.trim()} »
-            </blockquote>
-          )}
-          <button
-            type="button"
-            onClick={onBackToAtelier}
-            className="mt-2 px-6 py-3 rounded-full bg-espresso text-ivory hover:bg-light-secondary font-label text-label-lg transition-colors duration-state-change cursor-pointer"
-          >
-            Retourner à l&apos;atelier
-          </button>
+        <section aria-label="Confirmation de commande" className="max-w-2xl mx-auto w-full my-6">
+          <AtelierSuccessState
+            eyebrow={`Dossier ${confirmedRef.orderNumber} · ${
+              deliveryMode === 'courier' ? 'Coursier Paris 48h' : 'Retrait Rue Saint-Honoré'
+            }`}
+            title="Dossier d'atelier enregistré"
+            description={`Vos ${confirmedRef.count} création${
+              confirmedRef.count > 1 ? 's' : ''
+            } (${confirmedRef.total} €) seront gravées au monogramme « ${
+              activeMonogram || 'R.M.'
+            } » et accompagnées de votre mot calligraphié sous écrin scellé.`}
+            quote={giftNote.trim() || undefined}
+            actionLabel="Retourner à l'atelier"
+            onAction={onBackToAtelier}
+          />
         </section>
       ) : (
         <section
           aria-label="Récapitulatif et livraison"
           className="grid grid-cols-12 gap-gutter-xl items-start"
         >
-          {/* Left 7 Cols: Items & Gift Presentation */}
           <div className="col-span-12 lg:col-span-7 flex flex-col gap-gutter-lg">
             {items.length === 0 ? (
-              <div className="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-xl text-center flex flex-col items-center gap-3">
-                <span className="material-symbols-outlined text-display-md text-champagne" aria-hidden="true">
-                  shopping_bag
-                </span>
-                <h2 className="font-headline text-headline-md text-espresso">
-                  Votre coffret est actuellement vide
-                </h2>
-                <p className="font-body text-body-md text-light-on-surface-variant max-w-sm">
-                  Parcourez nos créations ou nos pièces d&apos;archive pour composer votre écrin.
-                </p>
-                <button
-                  type="button"
-                  onClick={onBackToAtelier}
-                  className="mt-1 px-5 py-2.5 rounded-full bg-espresso text-ivory font-label text-label-md hover:bg-light-secondary transition-colors cursor-pointer"
-                >
-                  Parcourir l&apos;atelier
-                </button>
-              </div>
+              <AtelierEmptyState
+                title="Votre coffret est actuellement vide"
+                description="Parcourez nos créations ou nos pièces d'archive pour composer votre écrin."
+                actionLabel="Parcourir l'atelier"
+                onAction={onBackToAtelier}
+              />
             ) : (
               items.map((item) => {
                 const itemImage = resolveBagItemImage(item);
@@ -208,7 +184,6 @@ export function CoffretCheckoutPage({
               })
             )}
 
-            {/* Handwritten Note & Wax Seal */}
             <div className="rounded-xl bg-ivory border border-light-outline-variant p-gutter-lg flex flex-col gap-4">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="font-headline text-title-lg font-semibold text-espresso">
@@ -216,64 +191,38 @@ export function CoffretCheckoutPage({
                 </h2>
                 <span className="font-mono text-mono-sm text-espresso">Offert</span>
               </div>
-              <textarea
+              <AtelierTextarea
                 rows={3}
                 value={giftNote}
                 onChange={(e) => setGiftNote(e.target.value)}
                 placeholder="Rédigez quelques mots calligraphiés sur carte vergée…"
                 aria-label="Mot manuscrit"
-                className="w-full rounded-xl bg-light-surface-container-low border border-light-outline-variant text-espresso font-body text-body-md p-3.5 focus:border-espresso focus:ring-1 focus:ring-espresso focus:outline-none"
               />
             </div>
           </div>
 
-          {/* Right 5 Cols: Delivery & Summary */}
           <div className="col-span-12 lg:col-span-5 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col gap-6">
             <h2 className="font-headline text-headline-lg font-semibold text-espresso">
               Mode de remise
             </h2>
 
             <div className="flex flex-col gap-2.5">
-              <label
-                className={`flex items-center justify-between p-3.5 rounded-xl bg-ivory border cursor-pointer transition-colors ${
-                  deliveryMode === 'courier'
-                    ? 'border-espresso'
-                    : 'border-light-outline-variant hover:border-champagne'
-                }`}
-              >
-                <span className="flex items-center gap-2.5">
-                  <input
-                    type="radio"
-                    name="delivery"
-                    checked={deliveryMode === 'courier'}
-                    onChange={() => setDeliveryMode('courier')}
-                    className="w-4 h-4 text-espresso focus:ring-espresso"
-                  />
-                  <span className="font-body text-body-md text-espresso">Coursier Paris · 48h</span>
-                </span>
-                <span className="font-mono text-mono-sm text-espresso">Offert</span>
-              </label>
-              <label
-                className={`flex items-center justify-between p-3.5 rounded-xl bg-ivory border cursor-pointer transition-colors ${
-                  deliveryMode === 'boutique'
-                    ? 'border-espresso'
-                    : 'border-light-outline-variant hover:border-champagne'
-                }`}
-              >
-                <span className="flex items-center gap-2.5">
-                  <input
-                    type="radio"
-                    name="delivery"
-                    checked={deliveryMode === 'boutique'}
-                    onChange={() => setDeliveryMode('boutique')}
-                    className="w-4 h-4 text-espresso focus:ring-espresso"
-                  />
-                  <span className="font-body text-body-md text-espresso">
-                    Retrait Rue Saint-Honoré
-                  </span>
-                </span>
-                <span className="font-mono text-mono-sm text-espresso">Prêt en 24h</span>
-              </label>
+              <AtelierChoiceControl
+                type="radio"
+                name="delivery"
+                checked={deliveryMode === 'courier'}
+                onChange={() => setDeliveryMode('courier')}
+                label="Coursier Paris · 48h"
+                trailingLabel="Offert"
+              />
+              <AtelierChoiceControl
+                type="radio"
+                name="delivery"
+                checked={deliveryMode === 'boutique'}
+                onChange={() => setDeliveryMode('boutique')}
+                label="Retrait Rue Saint-Honoré"
+                trailingLabel="Prêt en 24h"
+              />
             </div>
 
             <dl className="flex flex-col gap-2.5 py-4 border-y border-light-outline-variant">
@@ -300,15 +249,16 @@ export function CoffretCheckoutPage({
               </div>
             </dl>
 
-            <button
-              type="button"
+            <Button
               id="confirm-order"
+              variant="primary"
+              size="lg"
+              fullWidth
               disabled={items.length === 0}
               onClick={handleConfirm}
-              className="w-full py-3.5 rounded-full bg-espresso text-ivory hover:bg-light-secondary disabled:opacity-40 disabled:cursor-not-allowed font-label text-label-lg transition-colors duration-state-change cursor-pointer"
             >
               Confirmer l&apos;acquisition
-            </button>
+            </Button>
           </div>
         </section>
       )}
