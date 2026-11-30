@@ -2,9 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { AtelierImage } from './components/AtelierImage';
 import { CatalogueTilesSection } from './components/CatalogueTilesSection';
 import { CoffretDrawer } from './components/CoffretDrawer';
-import { LiquidHeader } from './components/LiquidHeader';
+import { LiquidHeader, AppPage } from './components/LiquidHeader';
 import { PieceDetailModal } from './components/PieceDetailModal';
 import { ChatMessage, SalonPrive } from './components/SalonPrive';
+import { SalonPrivePage } from './components/SalonPrivePage';
+import { CoffreArchivesPage } from './components/CoffreArchivesPage';
+import { ProductDetailPage } from './components/ProductDetailPage';
+import { CoffretCheckoutPage } from './components/CoffretCheckoutPage';
 import {
   ALL_PIECES,
   AtelierPiece,
@@ -50,6 +54,7 @@ const INITIAL_MESSAGES: ChatMessage[] = [
 ];
 
 export default function App() {
+  const [activePage, setActivePage] = useState<AppPage>('atelier');
   const [activeLens, setActiveLens] = useState<LensCategory>('all');
   const [activeFamily, setActiveFamily] = useState<ProductFamily>('toutes');
   const [activeOccasionId, setActiveOccasionId] = useState<string | null>(null);
@@ -71,6 +76,7 @@ export default function App() {
 
   const [selectedCalibreId, setSelectedCalibreId] = useState<string>('opera');
   const [inspectedPiece, setInspectedPiece] = useState<AtelierPiece | null>(null);
+  const [detailPieceId, setDetailPieceId] = useState<string>('opera-squelette');
 
   const [isWorkspaceOpen, setIsWorkspaceOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>(INITIAL_MESSAGES);
@@ -99,7 +105,27 @@ export default function App() {
     0
   );
 
+  const handleNavigatePage = (page: AppPage, anchorId?: string) => {
+    setActivePage(page);
+    setIsWorkspaceOpen(false);
+    window.setTimeout(() => {
+      if (anchorId && page === 'atelier') {
+        document.getElementById(anchorId)?.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }, 40);
+  };
+
+  const handleOpenPieceDetail = (piece: AtelierPiece) => {
+    setDetailPieceId(piece.id);
+    setTargetPiece(piece.bagLabel);
+    setContextBadge(piece.bagLabel);
+    handleNavigatePage('produit-detail');
+  };
+
   const handleSelectLens = (lens: LensCategory) => {
+    setActivePage('atelier');
     setActiveLens(lens);
     setActiveOccasionId(null);
     if (lens === 'horlogerie') setActiveFamily('montres');
@@ -259,6 +285,8 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col bg-ivory relative">
       <LiquidHeader
+        activePage={activePage}
+        onNavigatePage={handleNavigatePage}
         activeLens={activeLens}
         onSelectLens={handleSelectLens}
         contextBadge={contextBadge}
@@ -267,41 +295,155 @@ export default function App() {
         onOpenBag={() => setIsBagOpen(true)}
       />
 
-      {/* Mobile / Tablet Lens Bar */}
-      <div className="lg:hidden max-w-6xl w-full mx-auto px-4 sm:px-gutter-xl pt-4 flex items-center gap-2 overflow-x-auto">
-        {LENS_OPTIONS.map((option) => {
-          const isActive = activeLens === option.id;
-          return (
+      {/* Mobile / Tablet Lens & Page Bar */}
+      {activePage !== 'salon-prive' && (
+        <div className="lg:hidden max-w-6xl w-full mx-auto px-4 sm:px-gutter-xl pt-4 flex items-center gap-2 overflow-x-auto">
+        {activePage === 'atelier' ? (
+          <>
+            {LENS_OPTIONS.map((option) => {
+              const isActive = activeLens === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => handleSelectLens(option.id)}
+                  className={`px-3.5 py-1.5 rounded-full font-label text-label-md whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    isActive
+                      ? 'bg-espresso text-ivory'
+                      : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant'
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
             <button
-              key={option.id}
               type="button"
-              aria-pressed={isActive}
-              onClick={() => handleSelectLens(option.id)}
-              className={`px-3.5 py-1.5 rounded-full font-label text-label-md whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
-                isActive
+              aria-pressed={false}
+              onClick={() => handleNavigatePage('coffre-archives')}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-label text-label-md whitespace-nowrap shrink-0 transition-colors cursor-pointer bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant"
+            >
+              <span className="material-symbols-outlined text-body-md text-champagne" aria-hidden="true">
+                verified
+              </span>
+              <span>Coffre d&apos;Archives</span>
+            </button>
+          </>
+        ) : (
+          <>
+            <button
+              type="button"
+              onClick={() => handleNavigatePage('atelier', 'atelier-top')}
+              className="px-3.5 py-1.5 rounded-full font-label text-label-md whitespace-nowrap shrink-0 transition-colors cursor-pointer bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant"
+            >
+              Tout l&apos;atelier
+            </button>
+            <button
+              type="button"
+              aria-pressed={false}
+              onClick={() => handleNavigatePage('salon-prive')}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-label text-label-md whitespace-nowrap shrink-0 transition-colors cursor-pointer bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant"
+            >
+              <span className="material-symbols-outlined text-body-md text-champagne" aria-hidden="true">
+                auto_awesome
+              </span>
+              <span>Salon Privé</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={activePage === 'coffre-archives'}
+              onClick={() => handleNavigatePage('coffre-archives')}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-label text-label-md whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                activePage === 'coffre-archives'
                   ? 'bg-espresso text-ivory'
                   : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant'
               }`}
             >
-              {option.label}
+              <span className="material-symbols-outlined text-body-md text-champagne" aria-hidden="true">
+                verified
+              </span>
+              <span>Coffre d&apos;Archives</span>
             </button>
-          );
-        })}
-      </div>
+          </>
+        )}
+        </div>
+      )}
 
-      {/* SUNLIT ALABASTER EDITORIAL GALLERY */}
-      <main
-        id="atelier-top"
-        className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-gutter-xl pt-gutter-xl pb-32 sm:pb-40 flex flex-col gap-section"
-      >
+      {activePage === 'salon-prive' ? (
+        <SalonPrivePage
+          monogram={monogram}
+          onChangeMonogram={setMonogram}
+          onAddEnsembleToBag={(entries, notice) => {
+            entries.forEach((entry) => addBagEntry(entry));
+            setToastMessage(notice);
+          }}
+          onInspectWatch={(pieceId) => {
+            const found = ALL_PIECES.find((p) => p.id === pieceId);
+            if (found) handleOpenPieceDetail(found);
+          }}
+          onBackToAtelier={() => handleNavigatePage('atelier', 'atelier-top')}
+        />
+      ) : activePage === 'coffre-archives' ? (
+        <CoffreArchivesPage
+          monogram={monogram}
+          onReserveArchive={(entry, notice) => addBagEntry(entry, notice)}
+          onOpenSalonPrive={() => handleNavigatePage('salon-prive')}
+        />
+      ) : activePage === 'produit-detail' ? (
+        <ProductDetailPage
+          piece={ALL_PIECES.find((p) => p.id === detailPieceId) || BENTO_PIECES[0]}
+          monogram={monogram}
+          onChangeMonogram={setMonogram}
+          onAddConfiguredToBag={(entries, notice) => {
+            entries.forEach((entry) => addBagEntry(entry));
+            setToastMessage(notice);
+          }}
+          onNavigateBackToAtelier={(lens) => {
+            if (lens) {
+              handleSelectLens(lens);
+            }
+            handleNavigatePage('atelier', 'atelier-top');
+          }}
+          onOpenSalonPrive={() => handleNavigatePage('salon-prive')}
+        />
+      ) : activePage === 'mon-coffret' ? (
+        <CoffretCheckoutPage
+          items={bagItems}
+          activeMonogram={monogram}
+          onUpdateQty={(id, delta) => {
+            setBagItems((prev) =>
+              prev
+                .map((item) =>
+                  item.id === id ? { ...item, quantity: item.quantity + delta } : item
+                )
+                .filter((item) => item.quantity > 0)
+            );
+          }}
+          onRemoveItem={(id) => {
+            setBagItems((prev) => prev.filter((item) => item.id !== id));
+          }}
+          onConfirmOrder={({ orderNumber, total }) => {
+            setBagItems([]);
+            setToastMessage(`Dossier ${orderNumber} enregistré (${total} €)`);
+          }}
+          onBackToAtelier={() => handleNavigatePage('atelier', 'atelier-top')}
+        />
+      ) : (
+        <>
+          {/* SUNLIT ALABASTER EDITORIAL GALLERY */}
+          <main
+            id="atelier-top"
+            className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-gutter-xl pt-6 lg:pt-gutter-xl pb-28 lg:pb-40 flex flex-col gap-8 lg:gap-section"
+          >
         {/* STAGE 1: DÉCOUVERTE GLOBALE — Airy Parisian Editorial Opening + Asymmetric Museum Bento */}
         <section
           aria-label="Exposition de l'atelier"
-          className="grid grid-cols-12 gap-gutter-lg items-stretch"
+          className="grid grid-cols-12 gap-4 sm:gap-gutter-lg items-stretch"
         >
           {/* Row 1 Left (6 Cols): Borderless Sunlit Ivory Editorial Manifesto */}
-          <div className="col-span-12 lg:col-span-6 py-gutter-lg pr-0 lg:pr-gutter-xl flex flex-col justify-between gap-8 border-b border-light-outline-variant lg:border-b-0">
-            <div className="flex flex-col gap-5">
+          <div className="col-span-12 lg:col-span-6 py-2 sm:py-gutter-lg pr-0 lg:pr-gutter-xl flex flex-col justify-between gap-6 sm:gap-8 border-b border-light-outline-variant lg:border-b-0">
+            <div className="flex flex-col gap-4 sm:gap-5">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums tracking-wider">
                   48.8698° N · RUE SAINT-HONORÉ
@@ -323,7 +465,7 @@ export default function App() {
             </div>
 
             {/* Restrained Quiet Luxury Actions & Discreet Index */}
-            <div className="flex flex-col gap-5 pt-6 border-t border-light-outline-variant">
+            <div className="flex flex-col gap-4 sm:gap-5 pt-5 sm:pt-6 border-t border-light-outline-variant">
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href="#pieces-exhibit"
@@ -382,6 +524,13 @@ export default function App() {
                 >
                   04 · Catalogue
                 </a>
+                <button
+                  type="button"
+                  onClick={() => handleOpenPieceDetail(BENTO_PIECES[0])}
+                  className="font-label text-label-md hover:text-espresso transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  05 · Fiche Opéra
+                </button>
               </div>
             </div>
           </div>
@@ -390,7 +539,7 @@ export default function App() {
           {isTileVisible(flagshipPiece.lenses) && (
             <article
               onClick={() => setInspectedPiece(flagshipPiece)}
-              className="col-span-12 lg:col-span-6 group relative rounded-xl overflow-hidden bg-espresso min-h-96 flex flex-col justify-end cursor-pointer"
+              className="col-span-12 lg:col-span-6 group relative rounded-xl overflow-hidden bg-espresso min-h-80 lg:min-h-96 flex flex-col justify-end cursor-pointer"
             >
               <AtelierImage
                 src={flagshipPiece.image}
@@ -479,7 +628,7 @@ export default function App() {
 
           {/* Col 2 (4 Cols): Stacked Flamme & Écriture */}
           {(isTileVisible(lighterPiece.lenses) || isTileVisible(penPiece.lenses)) && (
-            <div className="col-span-12 sm:col-span-6 lg:col-span-4 flex flex-col gap-gutter-lg">
+            <div className="col-span-6 lg:col-span-4 flex flex-col gap-3.5 sm:gap-gutter-lg">
               {isTileVisible(lighterPiece.lenses) && (
                 <article
                   onClick={() => setInspectedPiece(lighterPiece)}
@@ -491,16 +640,16 @@ export default function App() {
                     showFallbackLabel={false}
                     className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/60 to-transparent" />
-                  <div className="relative p-gutter-md flex items-end justify-between gap-2">
-                    <div>
-                      <span className="font-label text-label-md text-dark-secondary uppercase">
+                  <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/65 to-transparent" />
+                  <div className="relative p-3 sm:p-gutter-md flex items-end justify-between gap-2">
+                    <div className="min-w-0">
+                      <span className="font-label text-[11px] sm:text-label-md text-dark-secondary uppercase block">
                         {lighterPiece.kicker}
                       </span>
-                      <h2 className="font-headline text-headline-md font-semibold text-ivory">
+                      <h2 className="font-headline text-[16px] leading-[20px] sm:text-headline-md font-semibold text-ivory mt-0.5">
                         {lighterPiece.name}
                       </h2>
-                      <span className="font-mono text-mono-sm text-ivory tabular-nums">
+                      <span className="font-mono text-[12px] sm:text-mono-sm text-ivory/90 tabular-nums block mt-0.5">
                         {lighterPiece.priceDisplay}
                       </span>
                     </div>
@@ -511,7 +660,7 @@ export default function App() {
                         e.stopPropagation();
                         handleRetainPiece(lighterPiece);
                       }}
-                      className="w-9 h-9 rounded-full bg-ivory text-espresso hover:bg-champagne flex items-center justify-center shrink-0 transition-colors duration-state-change cursor-pointer"
+                      className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-ivory text-espresso hover:bg-champagne flex items-center justify-center shrink-0 transition-colors duration-state-change cursor-pointer"
                     >
                       <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                         add
@@ -532,16 +681,16 @@ export default function App() {
                     showFallbackLabel={false}
                     className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/60 to-transparent" />
-                  <div className="relative p-gutter-md flex items-end justify-between gap-2">
-                    <div>
-                      <span className="font-label text-label-md text-dark-secondary uppercase">
+                  <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/65 to-transparent" />
+                  <div className="relative p-3 sm:p-gutter-md flex items-end justify-between gap-2">
+                    <div className="min-w-0">
+                      <span className="font-label text-[11px] sm:text-label-md text-dark-secondary uppercase block">
                         {penPiece.kicker}
                       </span>
-                      <h2 className="font-headline text-headline-md font-semibold text-ivory">
+                      <h2 className="font-headline text-[16px] leading-[20px] sm:text-headline-md font-semibold text-ivory mt-0.5">
                         {penPiece.name}
                       </h2>
-                      <span className="font-mono text-mono-sm text-ivory tabular-nums">
+                      <span className="font-mono text-[12px] sm:text-mono-sm text-ivory/90 tabular-nums block mt-0.5">
                         {penPiece.priceDisplay}
                       </span>
                     </div>
@@ -552,7 +701,7 @@ export default function App() {
                         e.stopPropagation();
                         handleRetainPiece(penPiece);
                       }}
-                      className="w-9 h-9 rounded-full bg-ivory text-espresso hover:bg-champagne flex items-center justify-center shrink-0 transition-colors duration-state-change cursor-pointer"
+                      className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-ivory text-espresso hover:bg-champagne flex items-center justify-center shrink-0 transition-colors duration-state-change cursor-pointer"
                     >
                       <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                         add
@@ -566,7 +715,7 @@ export default function App() {
 
           {/* Col 3 (4 Cols): Stacked Voyage & Accessoires */}
           {(isTileVisible(flaskPiece.lenses) || isTileVisible(accessoriesPiece.lenses)) && (
-            <div className="col-span-12 sm:col-span-6 lg:col-span-4 flex flex-col gap-gutter-lg">
+            <div className="col-span-6 lg:col-span-4 flex flex-col gap-3.5 sm:gap-gutter-lg">
               {isTileVisible(flaskPiece.lenses) && (
                 <article
                   onClick={() => setInspectedPiece(flaskPiece)}
@@ -578,16 +727,16 @@ export default function App() {
                     showFallbackLabel={false}
                     className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/60 to-transparent" />
-                  <div className="relative p-gutter-md flex items-end justify-between gap-2">
-                    <div>
-                      <span className="font-label text-label-md text-dark-secondary uppercase">
+                  <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/65 to-transparent" />
+                  <div className="relative p-3 sm:p-gutter-md flex items-end justify-between gap-2">
+                    <div className="min-w-0">
+                      <span className="font-label text-[11px] sm:text-label-md text-dark-secondary uppercase block">
                         {flaskPiece.kicker}
                       </span>
-                      <h2 className="font-headline text-headline-md font-semibold text-ivory">
+                      <h2 className="font-headline text-[16px] leading-[20px] sm:text-headline-md font-semibold text-ivory mt-0.5">
                         {flaskPiece.name}
                       </h2>
-                      <span className="font-mono text-mono-sm text-ivory tabular-nums">
+                      <span className="font-mono text-[12px] sm:text-mono-sm text-ivory/90 tabular-nums block mt-0.5">
                         {flaskPiece.priceDisplay}
                       </span>
                     </div>
@@ -598,7 +747,7 @@ export default function App() {
                         e.stopPropagation();
                         handleRetainPiece(flaskPiece);
                       }}
-                      className="w-9 h-9 rounded-full bg-ivory text-espresso hover:bg-champagne flex items-center justify-center shrink-0 transition-colors duration-state-change cursor-pointer"
+                      className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-ivory text-espresso hover:bg-champagne flex items-center justify-center shrink-0 transition-colors duration-state-change cursor-pointer"
                     >
                       <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                         add
@@ -619,16 +768,16 @@ export default function App() {
                     showFallbackLabel={false}
                     className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/60 to-transparent" />
-                  <div className="relative p-gutter-md flex items-end justify-between gap-2">
-                    <div>
-                      <span className="font-label text-label-md text-dark-secondary uppercase">
+                  <div className="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/65 to-transparent" />
+                  <div className="relative p-3 sm:p-gutter-md flex items-end justify-between gap-2">
+                    <div className="min-w-0">
+                      <span className="font-label text-[11px] sm:text-label-md text-dark-secondary uppercase block">
                         {accessoriesPiece.kicker}
                       </span>
-                      <h2 className="font-headline text-headline-md font-semibold text-ivory">
+                      <h2 className="font-headline text-[16px] leading-[20px] sm:text-headline-md font-semibold text-ivory mt-0.5">
                         {accessoriesPiece.name}
                       </h2>
-                      <span className="font-mono text-mono-sm text-ivory tabular-nums">
+                      <span className="font-mono text-[12px] sm:text-mono-sm text-ivory/90 tabular-nums block mt-0.5">
                         {accessoriesPiece.priceDisplay}
                       </span>
                     </div>
@@ -639,7 +788,7 @@ export default function App() {
                         e.stopPropagation();
                         handleRetainPiece(accessoriesPiece);
                       }}
-                      className="w-9 h-9 rounded-full bg-ivory text-espresso hover:bg-champagne flex items-center justify-center shrink-0 transition-colors duration-state-change cursor-pointer"
+                      className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-ivory text-espresso hover:bg-champagne flex items-center justify-center shrink-0 transition-colors duration-state-change cursor-pointer"
                     >
                       <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                         add
@@ -708,9 +857,9 @@ export default function App() {
 
             <article
               onClick={() => setInspectedPiece(palaisRoyalPiece)}
-              className="col-span-12 sm:col-span-6 lg:col-span-3 flex flex-col gap-3 group cursor-pointer"
+              className="col-span-6 lg:col-span-3 flex flex-col gap-2.5 sm:gap-3 group cursor-pointer"
             >
-              <div className="relative h-72 rounded-xl overflow-hidden bg-espresso">
+              <div className="relative h-40 sm:h-72 rounded-xl overflow-hidden bg-espresso">
                 <AtelierImage
                   src={palaisRoyalPiece.image}
                   alt={palaisRoyalPiece.alt}
@@ -718,12 +867,12 @@ export default function App() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter"
                 />
               </div>
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2">
                 <div>
-                  <h3 className="font-headline text-title-lg text-espresso group-hover:text-light-secondary transition-colors">
+                  <h3 className="font-headline text-title-md sm:text-title-lg text-espresso group-hover:text-light-secondary transition-colors">
                     {palaisRoyalPiece.name}
                   </h3>
-                  <p className="font-body text-body-md text-light-on-surface-variant text-balance">
+                  <p className="hidden sm:block font-body text-body-md text-light-on-surface-variant text-balance">
                     {palaisRoyalPiece.subtitle}
                   </p>
                 </div>
@@ -735,25 +884,25 @@ export default function App() {
 
             <article
               onClick={() => setInspectedPiece(sealExhibitPiece)}
-              className="col-span-12 sm:col-span-6 lg:col-span-4 flex flex-col gap-3 group cursor-pointer"
+              className="col-span-6 lg:col-span-4 flex flex-col gap-2.5 sm:gap-3 group cursor-pointer"
             >
-              <div className="relative h-72 rounded-xl overflow-hidden bg-espresso">
+              <div className="relative h-40 sm:h-72 rounded-xl overflow-hidden bg-espresso">
                 <AtelierImage
                   src={sealExhibitPiece.image}
                   alt={sealExhibitPiece.alt}
                   fallbackLabel={sealExhibitPiece.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter"
                 />
-                <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-light-surface-container-low text-espresso font-label text-label-md">
+                <span className="hidden sm:inline-block absolute top-3 left-3 px-3 py-1 rounded-full bg-light-surface-container-low text-espresso font-label text-label-md">
                   {sealExhibitPiece.kicker}
                 </span>
               </div>
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-2">
                 <div>
-                  <h3 className="font-headline text-title-lg text-espresso group-hover:text-light-secondary transition-colors">
+                  <h3 className="font-headline text-title-md sm:text-title-lg text-espresso group-hover:text-light-secondary transition-colors">
                     {sealExhibitPiece.name}
                   </h3>
-                  <p className="font-body text-body-md text-light-on-surface-variant">
+                  <p className="hidden sm:block font-body text-body-md text-light-on-surface-variant">
                     {sealExhibitPiece.subtitle}
                   </p>
                 </div>
@@ -1026,18 +1175,21 @@ export default function App() {
             </p>
           </div>
         </section>
-      </main>
+          </main>
 
-      <SalonPrive
-        isScrolled={isScrolled}
-        isWorkspaceOpen={isWorkspaceOpen}
-        onToggleWorkspace={() => setIsWorkspaceOpen((prev) => !prev)}
-        onCloseWorkspace={() => setIsWorkspaceOpen(false)}
-        messages={messages}
-        onSendMessage={handleSendShopperMessage}
-        inputRef={composerInputRef}
-        onInspectPiece={(piece) => setInspectedPiece(piece)}
-      />
+          <SalonPrive
+            isScrolled={isScrolled}
+            isWorkspaceOpen={isWorkspaceOpen}
+            onToggleWorkspace={() => setIsWorkspaceOpen((prev) => !prev)}
+            onCloseWorkspace={() => setIsWorkspaceOpen(false)}
+            onOpenFullPage={() => handleNavigatePage('salon-prive')}
+            messages={messages}
+            onSendMessage={handleSendShopperMessage}
+            inputRef={composerInputRef}
+            onInspectPiece={(piece) => setInspectedPiece(piece)}
+          />
+        </>
+      )}
 
       <CoffretDrawer
         isOpen={isBagOpen}
@@ -1057,6 +1209,7 @@ export default function App() {
         }}
         onClearBag={() => setBagItems([])}
         activeMonogram={monogram}
+        onOpenCheckoutPage={() => handleNavigatePage('mon-coffret')}
       />
 
       <PieceDetailModal
@@ -1064,13 +1217,16 @@ export default function App() {
         onClose={() => setInspectedPiece(null)}
         onAddToBag={handleRetainPiece}
         onSelectForEngraving={handleSelectForEngraving}
+        onOpenFullDetail={handleOpenPieceDetail}
       />
 
       {toastMessage && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed top-20 right-6 z-50 px-4 py-2.5 rounded-full bg-espresso text-ivory border border-champagne/50 shadow-xl font-label text-label-md flex items-center gap-2"
+          className={`fixed ${
+            activePage === 'atelier' ? 'bottom-24' : 'bottom-6'
+          } right-6 z-50 px-4 py-2.5 rounded-full bg-espresso text-ivory border border-champagne/50 shadow-xl font-label text-label-md flex items-center gap-2 max-w-[calc(100vw-3rem)]`}
         >
           <span className="material-symbols-outlined text-title-md text-champagne" aria-hidden="true">
             check_circle

@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roaring 20s Paris — Salon Privé Personal Shopper</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'espresso': '#1C1917',
+        'burgundy': '#5A232B',
+        'champagne': '#B8965A',
+        'ivory': '#FAF7F2',
+        'success': '#5E8B68',
+        'warning': '#B8965A',
+        'light-primary': '#1C1917',
+        'light-on-primary': '#FAF7F2',
+        'light-primary-container': '#EDE6DA',
+        'light-on-primary-container': '#1C1917',
+        'light-secondary': '#8C6D3B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F2ECE1',
+        'light-on-secondary-container': '#5C4724',
+        'light-tertiary': '#5A232B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F4EAEA',
+        'light-on-tertiary-container': '#5A232B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF7F2',
+        'light-on-background': '#1C1917',
+        'light-surface': '#FAF7F2',
+        'light-surface-dim': '#EAE2D6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2ECE1',
+        'light-surface-container': '#EAE2D6',
+        'light-surface-container-high': '#E2D8C9',
+        'light-surface-container-highest': '#D8CCB9',
+        'light-on-surface': '#1C1917',
+        'light-surface-variant': '#EAE2D6',
+        'light-on-surface-variant': '#575049',
+        'light-outline': '#8C8378',
+        'light-outline-variant': '#DDD4C6',
+        'light-inverse-surface': '#1C1917',
+        'light-inverse-on-surface': '#FAF7F2',
+        'light-inverse-primary': '#D4B47A',
+        'dark-primary': '#D4B47A',
+        'dark-on-primary': '#1C1917',
+        'dark-primary-container': '#2C2724',
+        'dark-on-primary-container': '#FAF7F2',
+        'dark-secondary': '#D4B47A',
+        'dark-on-secondary': '#1C1917',
+        'dark-secondary-container': '#3B3329',
+        'dark-on-secondary-container': '#F2ECE1',
+        'dark-tertiary': '#9CD4A6',
+        'dark-on-tertiary': '#00391A',
+        'dark-tertiary-container': '#003B1B',
+        'dark-on-tertiary-container': '#B7F0C1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161412',
+        'dark-on-background': '#F2ECE1',
+        'dark-surface': '#161412',
+        'dark-surface-dim': '#12100E',
+        'dark-surface-bright': '#38332E',
+        'dark-surface-container-lowest': '#100E0C',
+        'dark-surface-container-low': '#1E1B18',
+        'dark-surface-container': '#26221E',
+        'dark-surface-container-high': '#302B26',
+        'dark-surface-container-highest': '#3A342E',
+        'dark-on-surface': '#F2ECE1',
+        'dark-surface-variant': '#453E37',
+        'dark-on-surface-variant': '#CEC5B8',
+        'dark-outline': '#968D81',
+        'dark-outline-variant': '#453E37',
+        'dark-inverse-surface': '#F2ECE1',
+        'dark-inverse-on-surface': '#1C1917',
+        'dark-inverse-primary': '#8C6D3B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Voltaire"', 'sans-serif'],
+        'body': ['"Voltaire"', 'sans-serif'],
+        'label': ['"Voltaire"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..700;1,5..1200,400..600&amp;family=Voltaire&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .liquid-glass-header {
+      background: linear-gradient(135deg, rgba(250, 247, 242, 0.86) 0%, rgba(255, 255, 255, 0.76) 50%, rgba(250, 247, 242, 0.84) 100%);
+      box-shadow: 0 8px 30px -10px rgba(28, 25, 23, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+  </style>
+</head>
+<body class="bg-ivory text-light-on-surface font-body antialiased selection:bg-espresso selection:text-ivory">
+  <div class="min-h-[1024px] flex flex-col bg-ivory relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- QUIET LUXURY LIQUID GLASS HEADER -->
+    <div class="sticky top-4 z-40 px-gutter-xl pointer-events-none">
+      <header class="liquid-glass-header pointer-events-auto max-w-6xl mx-auto h-14 px-5 rounded-full backdrop-blur-2xl backdrop-saturate-150 border border-light-outline-variant flex items-center justify-between gap-6">
+        <a href="../desktop-atelier-2027/Roaring20sAtelierFlagship.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-espresso rounded-full">
+          <svg class="w-6 h-4 text-espresso shrink-0" viewBox="0 0 40 24" fill="none" aria-hidden="true">
+            <path d="M20 22L4 12M20 22L9 6M20 22L15 3M20 22V2M20 22L25 3M20 22L31 6M20 22L36 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+            <path d="M6 15C10 9 15 6 20 6C25 6 30 9 34 15" stroke="#B8965A" stroke-width="1.2" stroke-linecap="round"></path>
+          </svg>
+          <span class="flex items-center gap-2">
+            <span class="font-display text-title-lg text-espresso tracking-wide" data-design-text-token="title-lg">ROARING 20s</span>
+            <span class="hidden sm:inline font-label text-label-md text-light-on-surface-variant uppercase tracking-widest" data-design-text-token="label-md">Paris</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navigation Salon Privé" class="hidden lg:flex items-center gap-1">
+          <a href="../desktop-atelier-2027/Roaring20sAtelierFlagship.html" class="px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-espresso hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Tout l&#39;atelier</span>
+          </a>
+          <span aria-current="page" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-espresso text-ivory font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md text-champagne" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-md">Salon Privé</span>
+          </span>
+          <a href="../desktop-atelier-2027/Roaring20sAtelierFlagship.html#pieces-exhibit" class="px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-espresso hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Sélection</span>
+          </a>
+          <a href="../desktop-atelier-2027/Roaring20sAtelierFlagship.html#atelier-gravure" class="px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-espresso hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Gravure</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <span id="context-badge" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm border border-light-outline-variant tabular-nums" data-design-text-token="mono-sm">50 ans · ~220 €</span>
+          <a href="#selection-summary" aria-label="Coffret" class="h-9 px-4 rounded-full bg-espresso text-ivory flex items-center gap-2 hover:bg-light-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-champagne" aria-hidden="true">shopping_bag</span>
+            <span id="bag-count" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2</span>
+          </a>
+        </div>
+      </header>
+    </div>
+
+    <!-- EXPANDED SALON PRIVÉ WORKSPACE -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-xl pt-gutter-xl pb-16 flex flex-col gap-gutter-xl">
+
+      <!-- Workspace Title Strip -->
+      <div class="flex flex-wrap items-end justify-between gap-4 border-b border-light-outline-variant pb-5">
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums tracking-wider" data-design-text-token="mono-sm">SALON PRIVÉ · RUE SAINT-HONORÉ</span>
+            <span class="h-px w-10 bg-champagne"></span>
+            <span class="font-label text-label-md text-light-on-surface-variant uppercase tracking-widest" data-design-text-token="label-md">Conseil Sur-Mesure</span>
+          </div>
+          <h1 class="font-display text-display-md font-bold text-espresso text-balance" data-design-text-token="display-md">
+            Composer une attention <em class="italic text-burgundy font-semibold">unique.</em>
+          </h1>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-3.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-label text-label-md text-espresso" data-design-text-token="label-md">312 créations disponibles</span>
+        </div>
+      </div>
+
+      <!-- TWO-COLUMN SPLIT: Left 5 Cols (Dialogue & Styling Composer) | Right 7 Cols (Live Curated Board) -->
+      <section aria-label="Espace de conseil et sélection" class="grid grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- LEFT 5 COLS: Conversation & Smoked-Glass Composer -->
+        <div class="col-span-12 lg:col-span-5 flex flex-col gap-gutter-lg rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg">
+
+          <!-- Active Brief Summary -->
+          <div class="flex items-center justify-between gap-3 pb-3 border-b border-light-outline-variant">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-full bg-espresso text-champagne flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+              </span>
+              <div>
+                <h2 class="font-headline text-title-lg font-semibold text-espresso" data-design-text-token="title-lg">Personal Shopper</h2>
+                <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Maison Roaring 20s · Paris</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-ivory border border-light-outline-variant font-mono text-mono-sm text-espresso tabular-nums" data-design-text-token="mono-sm">En direct</span>
+          </div>
+
+          <!-- Dialogue Thread (Unclipped on static canvas) -->
+          <div id="workspace-thread" class="flex flex-col gap-4">
+            <!-- Client Prompt -->
+            <div class="self-end max-w-[90%] rounded-xl rounded-tr-sm bg-espresso text-ivory p-4 shadow-sm">
+              <span class="block font-label text-label-md text-dark-secondary uppercase tracking-wider mb-1" data-design-text-token="label-md">Votre recherche</span>
+              <p class="font-body text-body-md text-ivory text-pretty" data-design-text-token="body-md">
+                Je cherche un cadeau pour les 50 ans de mon père. Il aime les objets mécaniques sobres et les belles matières.
+              </p>
+            </div>
+
+            <!-- Stylist Response -->
+            <div class="self-start max-w-[94%] rounded-xl rounded-tl-sm bg-ivory border border-light-outline-variant p-4 flex flex-col gap-3">
+              <span class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-md">Recommandation d&#39;atelier</span>
+              <p class="font-body text-body-md text-espresso text-pretty" data-design-text-token="body-md">
+                Pour marquer ses 50 ans avec justesse, je vous propose d&#39;associer la montre à gousset <strong>Opéra Squelette</strong> (189 €) à sa chaîne Albert en laiton doré et son écrin acajou gravé à ses initiales.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-espresso" data-design-text-token="mono-sm">Acier &amp; bronze</span>
+                <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-espresso" data-design-text-token="mono-sm">Gravure offerte</span>
+                <span class="px-2.5 py-1 rounded-full bg-light-surface-container-low font-mono text-mono-sm text-espresso" data-design-text-token="mono-sm">Expédition 48h</span>
+              </div>
+            </div>
+
+            <!-- Follow-up Suggestion Chips -->
+            <div class="flex flex-col gap-2 pt-1">
+              <span class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-md">Affiner la proposition</span>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" data-reply="Associer plutôt un briquet guilloché Héritage au coffret." class="quick-reply px-3 py-1.5 rounded-full bg-ivory hover:bg-espresso text-espresso hover:text-ivory border border-light-outline-variant font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Ajouter le briquet Héritage</button>
+                <button type="button" data-reply="Je préfère un budget total autour de 150 €." class="quick-reply px-3 py-1.5 rounded-full bg-ivory hover:bg-espresso text-espresso hover:text-ivory border border-light-outline-variant font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Adapter autour de 150 €</button>
+                <button type="button" data-reply="Graver « R.M. · 1976 » sur le boîtier." class="quick-reply px-3 py-1.5 rounded-full bg-ivory hover:bg-espresso text-espresso hover:text-ivory border border-light-outline-variant font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Tester la gravure 1976</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Smoked-Espresso Glass Styling Composer -->
+          <div class="rounded-xl bg-espresso p-3.5 flex flex-col gap-2.5 text-ivory mt-2">
+            <div class="flex items-center gap-2.5">
+              <input id="workspace-input" type="text" placeholder="Précisez une matière, une date ou un budget…" aria-label="Écrire au Personal Shopper" class="flex-1 bg-transparent border-none text-ivory placeholder-dark-outline font-body text-body-md focus:ring-0 focus:outline-none">
+              <button type="button" id="workspace-send" aria-label="Envoyer le message" class="w-9 h-9 rounded-full bg-champagne text-espresso hover:bg-ivory flex items-center justify-center shrink-0 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_upward</span>
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-champagne/20">
+              <span class="font-mono text-mono-sm text-dark-secondary" data-design-text-token="mono-sm">Occasion : 50 ans</span>
+              <span class="text-champagne" aria-hidden="true">·</span>
+              <span class="font-mono text-mono-sm text-dark-on-surface-variant" data-design-text-token="mono-sm">Style : Sobre &amp; mécanique</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT 7 COLS: Live Curated Styling Board -->
+        <div class="col-span-12 lg:col-span-7 flex flex-col gap-gutter-lg">
+
+          <!-- Board Header -->
+          <div class="flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-md text-light-on-surface-variant uppercase tracking-widest" data-design-text-token="label-md">Composition Recommandée</span>
+              <h2 class="font-headline text-headline-lg font-semibold text-espresso" data-design-text-token="headline-lg">L&#39;accord 50 ans · Calibre &amp; Acajou</h2>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">3 pièces sélectionnées</span>
+          </div>
+
+          <!-- Primary Recommended Piece (Landscape Feature) -->
+          <article class="group relative rounded-xl overflow-hidden bg-espresso min-h-72 flex flex-col justify-end">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCX1m-ltuwDPVwbysLSgJ3OuK3iGrppyVFTSx2Lh7818qBpxOyZ2SgrcGcmaQUnyjM4glcT98G_rvfHsYxAeDtNwYWJreOSOFg_YzRavyLWmv1OKE3cfDNBJYIOHwS6dyr3sCCU3Fx0-g7J4XMT5XG7NeNIyzx0XoVruBTUCLKJbUORD8-e36AXOO1g0GGjhM5AkLay_Wf7CstJ-Gj5GapjEV1HlSO_hF9IRIDYC7leL0gUuNN6DBO8rQxavg" alt="Montre à gousset Opéra Squelette" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+            <div class="absolute inset-0 bg-gradient-to-r from-espresso via-espresso/75 to-transparent"></div>
+            <div class="relative p-gutter-xl max-w-md flex flex-col gap-2">
+              <span class="font-label text-label-md text-dark-secondary uppercase tracking-widest" data-design-text-token="label-md">Pièce Maîtresse · 47 mm</span>
+              <h3 class="font-display text-display-md font-semibold text-ivory" data-design-text-token="display-md">Opéra Squelette</h3>
+              <p class="font-body text-body-md text-ivory/90 text-pretty" data-design-text-token="body-md">
+                Mouvement mécanique apparent à remontage manuel, verre minéral bombé et dos plein prêt pour la gravure.
+              </p>
+              <div class="flex items-center gap-4 pt-2">
+                <span class="font-mono text-mono-sm text-dark-secondary tabular-nums" data-design-text-token="mono-sm">189 €</span>
+                <span class="px-3 py-1 rounded-full bg-ivory/15 text-ivory font-label text-label-md" data-design-text-token="label-md">Inclus dans l&#39;accord</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Asymmetric 2-Up Companion Row (Coffret + Gravure) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+            <!-- Coffret Acajou -->
+            <article class="rounded-xl bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex flex-col">
+              <div class="relative aspect-[16/10] overflow-hidden bg-espresso">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqOl5mkqqaQfkJgnMCuOUz6vOfSA71PIm7xiCnuh08q47y3oSsfIR5pt256lMomW8psIHnvvG2-mqD6BnGDYIGwo4_SKhkEw_EK8VUdUhaKE32Yl7Shmv6eUUaJn2iH6d4G_SPwefKf4J_UY7jWw1KMMKMIRoIkF0Bi6EiE5tibfiwG2COV3dZ4hIvWeCpwwr16Havj5Zf6GrQEFnYCASa8qMJHLDWWrZPEVUcReP3ReZRNHr7KpJBCGc" alt="Coffret Acajou et Chaîne Albert" class="w-full h-full object-cover">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ivory/95 text-espresso font-label text-label-md" data-design-text-token="label-md">Présentation</span>
+              </div>
+              <div class="p-gutter-md flex flex-col gap-1.5 flex-1 justify-between">
+                <div>
+                  <h3 class="font-headline text-title-lg font-semibold text-espresso" data-design-text-token="title-lg">Chaîne Albert &amp; Écrin Acajou</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Velours profond &amp; sceau de cire bordeaux</p>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+                  <span class="font-mono text-mono-sm text-espresso tabular-nums" data-design-text-token="mono-sm">+ 35 €</span>
+                  <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Sélectionné</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Gravure Atelier -->
+            <article class="rounded-xl bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex flex-col">
+              <div class="relative aspect-[16/10] overflow-hidden bg-espresso">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAapwEmp3kqUU_TNk6FyLUPk_I5XM_FkzqzQozF6M7nt8MEX7QlaR2Do0_BxXpRpReaN4RuoSXgLbqrNbEgPejfwI8yX8AU_d5JRbiY71vpwxN3a37ZeDjJ5HWF8bTV1scKjNk-zNszYvvz6JmooA35TYhIvr1q5kILTnI39_XjEaq1G7kkpgoTI85B4vf2LUnalxRzdwiGopQXiG9br5vAy3hyM4-nPpI5C2_Ds1kHHaeM9VbTDUMsYqhxSA" alt="Gravure pointe diamant à Paris" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-espresso/85 via-espresso/20 to-transparent"></div>
+                <div class="absolute bottom-3 left-3 right-3 flex items-end justify-between">
+                  <span id="board-monogram" class="font-display text-headline-md text-ivory italic" data-design-text-token="headline-md">R.M. · 1976</span>
+                  <span class="font-mono text-mono-sm text-dark-secondary" data-design-text-token="mono-sm">48h</span>
+                </div>
+              </div>
+              <div class="p-gutter-md flex flex-col gap-1.5 flex-1 justify-between">
+                <div>
+                  <h3 class="font-headline text-title-lg font-semibold text-espresso" data-design-text-token="title-lg">Gravure Pointe Diamant</h3>
+                  <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Réalisée dans notre atelier parisien</p>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+                  <span class="font-mono text-mono-sm text-espresso" data-design-text-token="mono-sm">Offert</span>
+                  <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Dos du boîtier</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Alternative Companion Strip (Briquet Héritage) -->
+          <div class="rounded-xl bg-ivory border border-light-outline-variant p-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsdnWz98RzQocCBsZjofgEAlHyHjKmbhgSl6sliywOiqHdBdfTJQTTj7oEDuS3jnUbhNXnujJIdM2oxuMK53mGxjRN6AX0L8mdi0ijrzYHeedU2CtONHJBLtVmkq6OEqgVy6uyG48Z7eO3MHAfUrJXwfJUq8FR99SaZ-saxLhDDQX1gqhHJGKR1FkLeB8OLqmOrXD2z3LkWm02O7_Z7ew8xGi7FnPnc6R4mxRO6f43Gsy6O5bvTMc4" alt="Briquet Héritage" class="w-16 h-16 rounded-lg object-cover shrink-0">
+              <div>
+                <span class="font-label text-label-md text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="label-md">Alternative suggérée</span>
+                <h3 class="font-headline text-title-lg font-semibold text-espresso" data-design-text-token="title-lg">Briquet Guilloché Héritage</h3>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">89 € · Laiton massif</span>
+              </div>
+            </div>
+            <button type="button" class="add-ensemble px-4 py-2 rounded-full bg-light-surface-container-low hover:bg-espresso text-espresso hover:text-ivory border border-light-outline-variant font-label text-label-md transition-colors duration-state-change" data-piece="Briquet Héritage">
+              <span data-design-text-token="label-md">Ajouter au coffret</span>
+            </button>
+          </div>
+
+          <!-- Conversion Summary Bar -->
+          <div id="selection-summary" class="rounded-xl bg-espresso text-ivory p-gutter-lg flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-md text-dark-secondary uppercase tracking-widest" data-design-text-token="label-md">Total de l&#39;ensemble sur-mesure</span>
+              <div class="flex items-baseline gap-3">
+                <span id="ensemble-total" class="font-display text-display-md font-semibold text-ivory tabular-nums" data-design-text-token="display-md">224 €</span>
+                <span class="font-body text-body-md text-ivory/85" data-design-text-token="body-md">Gravure &amp; sceau de cire offerts</span>
+              </div>
+            </div>
+            <button type="button" id="save-ensemble" class="px-6 py-3 rounded-full bg-champagne text-espresso hover:bg-ivory font-label text-label-lg font-semibold transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Retenir cet ensemble</span>
+            </button>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var thread = document.getElementById('workspace-thread');
+      var input = document.getElementById('workspace-input');
+      var sendBtn = document.getElementById('workspace-send');
+      var bagCountEl = document.getElementById('bag-count');
+      var totalEl = document.getElementById('ensemble-total');
+      var monoEl = document.getElementById('board-monogram');
+      var bagCount = 2;
+      var total = 224;
+
+      function appendMessage(text, isUser) {
+        var wrap = document.createElement('div');
+        wrap.className = isUser
+          ? 'self-end max-w-[90%] rounded-xl rounded-tr-sm bg-espresso text-ivory p-4 shadow-sm'
+          : 'self-start max-w-[94%] rounded-xl rounded-tl-sm bg-ivory border border-light-outline-variant p-4';
+        var p = document.createElement('p');
+        p.className = isUser ? 'font-body text-body-md text-ivory' : 'font-body text-body-md text-espresso';
+        p.textContent = text;
+        wrap.appendChild(p);
+        thread.appendChild(wrap);
+      }
+
+      function handleSend(text) {
+        var clean = (text || '').trim();
+        if (!clean) return;
+        appendMessage(clean, true);
+        input.value = '';
+        if (clean.indexOf('1976') !== -1) {
+          monoEl.textContent = 'R.M. · 1976';
+        }
+        setTimeout(function () {
+          appendMessage('Sélection ajustée selon votre demande. La gravure et le coffret restent offerts sous 48h.', false);
+        }, 200);
+      }
+
+      sendBtn.addEventListener('click', function () {
+        handleSend(input.value);
+      });
+
+      input.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') handleSend(input.value);
+      });
+
+      document.querySelectorAll('.quick-reply').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          handleSend(btn.getAttribute('data-reply'));
+        });
+      });
+
+      document.querySelectorAll('.add-ensemble').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          total += 89;
+          totalEl.textContent = total + ' €';
+          bagCount += 1;
+          bagCountEl.textContent = String(bagCount);
+          btn.textContent = 'Ajouté · +89 €';
+        });
+      });
+
+      document.getElementById('save-ensemble').addEventListener('click', function () {
+        bagCount += 1;
+        bagCountEl.textContent = String(bagCount);
+        this.textContent = 'Ensemble retenu au coffret';
+      });
+    })();
+  </script>
+
+
+</body></html>

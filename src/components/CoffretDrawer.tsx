@@ -9,6 +9,7 @@ interface CoffretDrawerProps {
   onRemoveItem: (id: string) => void;
   onClearBag: () => void;
   activeMonogram: string;
+  onOpenCheckoutPage?: () => void;
 }
 
 export function CoffretDrawer({
@@ -19,6 +20,7 @@ export function CoffretDrawer({
   onRemoveItem,
   onClearBag,
   activeMonogram,
+  onOpenCheckoutPage,
 }: CoffretDrawerProps) {
   const [orderConfirmed, setOrderConfirmed] = useState<{
     orderNumber: string;
@@ -185,13 +187,31 @@ export function CoffretDrawer({
                 {subtotal} €
               </span>
             </div>
-            <button
-              type="button"
-              onClick={handleConfirm}
-              className="w-full py-3.5 rounded-full bg-espresso text-ivory font-label text-label-lg hover:bg-light-secondary transition-colors cursor-pointer"
-            >
-              Valider et réserver en atelier
-            </button>
+            <div className="flex flex-col gap-2">
+              {onOpenCheckoutPage && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    onOpenCheckoutPage();
+                  }}
+                  className="w-full py-3.5 rounded-full bg-espresso text-ivory font-label text-label-lg hover:bg-light-secondary transition-colors cursor-pointer"
+                >
+                  Finaliser l&apos;acquisition
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={handleConfirm}
+                className={
+                  onOpenCheckoutPage
+                    ? 'w-full py-2.5 rounded-full bg-ivory border border-light-outline-variant text-espresso hover:border-champagne font-label text-label-md transition-colors cursor-pointer'
+                    : 'w-full py-3.5 rounded-full bg-espresso text-ivory font-label text-label-lg hover:bg-light-secondary transition-colors cursor-pointer'
+                }
+              >
+                {onOpenCheckoutPage ? 'Réserver en 1 clic' : 'Valider et réserver en atelier'}
+              </button>
+            </div>
           </div>
         )}
       </div>

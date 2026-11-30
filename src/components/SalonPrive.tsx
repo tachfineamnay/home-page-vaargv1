@@ -17,6 +17,7 @@ interface SalonPriveProps {
   isWorkspaceOpen: boolean;
   onToggleWorkspace: () => void;
   onCloseWorkspace: () => void;
+  onOpenFullPage: () => void;
   messages: ChatMessage[];
   onSendMessage: (text: string) => void;
   inputRef: React.RefObject<HTMLInputElement | null>;
@@ -28,6 +29,7 @@ export function SalonPrive({
   isWorkspaceOpen,
   onToggleWorkspace,
   onCloseWorkspace,
+  onOpenFullPage,
   messages,
   onSendMessage,
   inputRef,
@@ -65,7 +67,7 @@ export function SalonPrive({
           className="fixed inset-x-0 bottom-22 sm:bottom-34 z-50 max-w-3xl mx-auto px-4 pointer-events-none"
         >
           <div className="pointer-events-auto rounded-xl bg-espresso/95 backdrop-blur-2xl border border-champagne/40 shadow-2xl p-5 flex flex-col gap-4 text-ivory">
-            <div className="flex items-center justify-between border-b border-champagne/20 pb-3">
+            <div className="flex items-center justify-between gap-3 border-b border-champagne/20 pb-3">
               <div className="flex items-center gap-2.5">
                 <span className="w-8 h-8 rounded-full bg-dark-surface-container-high border border-champagne/45 flex items-center justify-center">
                   <span
@@ -84,17 +86,26 @@ export function SalonPrive({
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
-                id="close-workspace"
-                onClick={onCloseWorkspace}
-                aria-label="Réduire la conversation"
-                className="w-8 h-8 rounded-full bg-dark-surface-container-high text-ivory flex items-center justify-center hover:text-dark-secondary cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-                  close_fullscreen
-                </span>
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={onOpenFullPage}
+                  className="px-3 py-1.5 rounded-full bg-dark-surface-container-high border border-champagne/35 text-dark-secondary hover:text-ivory font-label text-label-md whitespace-nowrap transition-colors cursor-pointer"
+                >
+                  Ouvrir le Salon Privé
+                </button>
+                <button
+                  type="button"
+                  id="close-workspace"
+                  onClick={onCloseWorkspace}
+                  aria-label="Réduire la conversation"
+                  className="w-8 h-8 rounded-full bg-dark-surface-container-high text-ivory flex items-center justify-center hover:text-dark-secondary cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                    close_fullscreen
+                  </span>
+                </button>
+              </div>
             </div>
 
             <div id="chat-thread" className="flex flex-col gap-3 max-h-64 sm:max-h-72 overflow-y-auto pr-1">

@@ -6,6 +6,7 @@ interface PieceDetailModalProps {
   onClose: () => void;
   onAddToBag: (piece: AtelierPiece) => void;
   onSelectForEngraving: (piece: AtelierPiece) => void;
+  onOpenFullDetail?: (piece: AtelierPiece) => void;
 }
 
 export function PieceDetailModal({
@@ -13,6 +14,7 @@ export function PieceDetailModal({
   onClose,
   onAddToBag,
   onSelectForEngraving,
+  onOpenFullDetail,
 }: PieceDetailModalProps) {
   if (!piece) return null;
 
@@ -81,7 +83,7 @@ export function PieceDetailModal({
             </ul>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-2.5 pt-2">
             <button
               type="button"
               onClick={() => {
@@ -92,6 +94,18 @@ export function PieceDetailModal({
             >
               Retenir dans le coffret
             </button>
+            {onOpenFullDetail && (
+              <button
+                type="button"
+                onClick={() => {
+                  onOpenFullDetail(piece);
+                  onClose();
+                }}
+                className="py-3 px-4 rounded-full bg-ivory border border-light-outline-variant text-espresso hover:border-espresso font-label text-label-md whitespace-nowrap cursor-pointer"
+              >
+                Fiche éditoriale
+              </button>
+            )}
             {piece.engravable && (
               <button
                 type="button"

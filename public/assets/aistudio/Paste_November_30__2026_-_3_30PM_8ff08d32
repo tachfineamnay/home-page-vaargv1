@@ -1,0 +1,473 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roaring 20s Paris — Coffre d&#39;Archives &amp; Acquisitions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'espresso': '#1C1917',
+        'burgundy': '#5A232B',
+        'champagne': '#B8965A',
+        'ivory': '#FAF7F2',
+        'success': '#5E8B68',
+        'warning': '#B8965A',
+        'light-primary': '#1C1917',
+        'light-on-primary': '#FAF7F2',
+        'light-primary-container': '#EDE6DA',
+        'light-on-primary-container': '#1C1917',
+        'light-secondary': '#8C6D3B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F2ECE1',
+        'light-on-secondary-container': '#5C4724',
+        'light-tertiary': '#5A232B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F4EAEA',
+        'light-on-tertiary-container': '#5A232B',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF7F2',
+        'light-on-background': '#1C1917',
+        'light-surface': '#FAF7F2',
+        'light-surface-dim': '#EAE2D6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2ECE1',
+        'light-surface-container': '#EAE2D6',
+        'light-surface-container-high': '#E2D8C9',
+        'light-surface-container-highest': '#D8CCB9',
+        'light-on-surface': '#1C1917',
+        'light-surface-variant': '#EAE2D6',
+        'light-on-surface-variant': '#575049',
+        'light-outline': '#8C8378',
+        'light-outline-variant': '#DDD4C6',
+        'light-inverse-surface': '#1C1917',
+        'light-inverse-on-surface': '#FAF7F2',
+        'light-inverse-primary': '#D4B47A',
+        'dark-primary': '#D4B47A',
+        'dark-on-primary': '#1C1917',
+        'dark-primary-container': '#2C2724',
+        'dark-on-primary-container': '#FAF7F2',
+        'dark-secondary': '#D4B47A',
+        'dark-on-secondary': '#1C1917',
+        'dark-secondary-container': '#3B3329',
+        'dark-on-secondary-container': '#F2ECE1',
+        'dark-tertiary': '#9CD4A6',
+        'dark-on-tertiary': '#00391A',
+        'dark-tertiary-container': '#003B1B',
+        'dark-on-tertiary-container': '#B7F0C1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#161412',
+        'dark-on-background': '#F2ECE1',
+        'dark-surface': '#161412',
+        'dark-surface-dim': '#12100E',
+        'dark-surface-bright': '#38332E',
+        'dark-surface-container-lowest': '#100E0C',
+        'dark-surface-container-low': '#1E1B18',
+        'dark-surface-container': '#26221E',
+        'dark-surface-container-high': '#302B26',
+        'dark-surface-container-highest': '#3A342E',
+        'dark-on-surface': '#F2ECE1',
+        'dark-surface-variant': '#453E37',
+        'dark-on-surface-variant': '#CEC5B8',
+        'dark-outline': '#968D81',
+        'dark-outline-variant': '#453E37',
+        'dark-inverse-surface': '#F2ECE1',
+        'dark-inverse-on-surface': '#1C1917',
+        'dark-inverse-primary': '#8C6D3B',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Voltaire"', 'sans-serif'],
+        'body': ['"Voltaire"', 'sans-serif'],
+        'label': ['"Voltaire"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:ital,opsz,wght@0,5..1200,400..700;1,5..1200,400..600&amp;family=Voltaire&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    .liquid-glass-header {
+      background: linear-gradient(135deg, rgba(250, 247, 242, 0.86) 0%, rgba(255, 255, 255, 0.76) 50%, rgba(250, 247, 242, 0.84) 100%);
+      box-shadow: 0 8px 30px -10px rgba(28, 25, 23, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+  </style>
+</head>
+<body class="bg-ivory text-light-on-surface font-body antialiased selection:bg-espresso selection:text-ivory">
+  <div class="min-h-[1024px] flex flex-col bg-ivory relative" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- QUIET LUXURY LIQUID GLASS HEADER -->
+    <div class="sticky top-4 z-40 px-gutter-xl pointer-events-none">
+      <header class="liquid-glass-header pointer-events-auto max-w-6xl mx-auto h-14 px-5 rounded-full backdrop-blur-2xl backdrop-saturate-150 border border-light-outline-variant flex items-center justify-between gap-6">
+        <a href="../desktop-atelier-2027/Roaring20sAtelierFlagship.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-espresso rounded-full">
+          <svg class="w-6 h-4 text-espresso shrink-0" viewBox="0 0 40 24" fill="none" aria-hidden="true">
+            <path d="M20 22L4 12M20 22L9 6M20 22L15 3M20 22V2M20 22L25 3M20 22L31 6M20 22L36 12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path>
+            <path d="M6 15C10 9 15 6 20 6C25 6 30 9 34 15" stroke="#B8965A" stroke-width="1.2" stroke-linecap="round"></path>
+          </svg>
+          <span class="flex items-center gap-2">
+            <span class="font-display text-title-lg text-espresso tracking-wide" data-design-text-token="title-lg">ROARING 20s</span>
+            <span class="hidden sm:inline font-label text-label-md text-light-on-surface-variant uppercase tracking-widest" data-design-text-token="label-md">Paris</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navigation Coffre d&#39;Archives" class="hidden lg:flex items-center gap-1">
+          <a href="../desktop-atelier-2027/Roaring20sAtelierFlagship.html" class="px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-espresso hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Tout l&#39;atelier</span>
+          </a>
+          <a href="../desktop-atelier-workspace/AtelierSalonPriveWorkspace.html" class="px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-espresso hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Salon Privé</span>
+          </a>
+          <span aria-current="page" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-espresso text-ivory font-label text-label-md">
+            <span class="material-symbols-outlined text-body-md text-champagne" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-md">Coffre d&#39;Archives</span>
+          </span>
+          <a href="../desktop-atelier-2027/Roaring20sAtelierFlagship.html#atelier-gravure" class="px-3.5 py-1.5 rounded-full text-light-on-surface-variant hover:text-espresso hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Gravure</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2.5">
+          <span id="vault-count" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm border border-light-outline-variant tabular-nums" data-design-text-token="mono-sm">18 pièces numérotées</span>
+          <a href="#vault-ledger" aria-label="Dossier d&#39;acquisition" class="h-9 px-4 rounded-full bg-espresso text-ivory flex items-center gap-2 hover:bg-light-secondary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-champagne" aria-hidden="true">inventory_2</span>
+            <span id="bag-count" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">1</span>
+          </a>
+        </div>
+      </header>
+    </div>
+
+    <!-- ARCHIVE VAULT CONTENT -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-xl pt-gutter-xl pb-20 flex flex-col gap-section">
+
+      <!-- Editorial Vault Header & Filter Strip -->
+      <section aria-label="Introduction du Coffre d&#39;Archives" class="flex flex-col gap-6 border-b border-light-outline-variant pb-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center gap-3">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums tracking-wider" data-design-text-token="mono-sm">COFFRE D&#39;ARCHIVES · RUE SAINT-HONORÉ</span>
+              <span class="h-px w-10 bg-champagne"></span>
+              <span class="font-label text-label-md text-light-on-surface-variant uppercase tracking-widest" data-design-text-token="label-md">Éditions Numérotées</span>
+            </div>
+            <h1 class="font-display text-display-lg font-bold text-espresso text-balance" data-design-text-token="display-lg">
+              Pièces d&#39;archive &amp; <em class="italic text-burgundy font-semibold">acquisitions.</em>
+            </h1>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-md text-pretty" data-design-text-token="body-md">
+            Séries confidentielles numérotées à la main, accompagnées de leur certificat d&#39;atelier et gravées à vos initiales avant remise en coffret.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" data-vault-filter="all" aria-pressed="true" class="vault-filter px-4 py-1.5 rounded-full bg-espresso text-ivory font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Toutes les archives</span>
+          </button>
+          <button type="button" data-vault-filter="horlogerie" aria-pressed="false" class="vault-filter px-4 py-1.5 rounded-full bg-light-surface-container-low text-espresso border border-light-outline-variant hover:border-champagne font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Horlogerie numérotée</span>
+          </button>
+          <button type="button" data-vault-filter="coffrets" aria-pressed="false" class="vault-filter px-4 py-1.5 rounded-full bg-light-surface-container-low text-espresso border border-light-outline-variant hover:border-champagne font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Coffrets historiques</span>
+          </button>
+          <button type="button" data-vault-filter="atelier" aria-pressed="false" class="vault-filter px-4 py-1.5 rounded-full bg-light-surface-container-low text-espresso border border-light-outline-variant hover:border-champagne font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Orfèvrerie &amp; gravure</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- HERO ARCHIVE DOSSIER (Asymmetric 7 + 5 Split) -->
+      <section aria-label="Pièce d&#39;archive majeure" class="grid grid-cols-12 gap-gutter-lg items-stretch">
+        <article class="col-span-12 lg:col-span-7 group relative rounded-xl overflow-hidden bg-espresso min-h-96 flex flex-col justify-end">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCX1m-ltuwDPVwbysLSgJ3OuK3iGrppyVFTSx2Lh7818qBpxOyZ2SgrcGcmaQUnyjM4glcT98G_rvfHsYxAeDtNwYWJreOSOFg_YzRavyLWmv1OKE3cfDNBJYIOHwS6dyr3sCCU3Fx0-g7J4XMT5XG7NeNIyzx0XoVruBTUCLKJbUORD8-e36AXOO1g0GGjhM5AkLay_Wf7CstJ-Gj5GapjEV1HlSO_hF9IRIDYC7leL0gUuNN6DBO8rQxavg" alt="Calibre Concorde Édition Centenaire" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+          <div class="absolute inset-0 bg-gradient-to-t from-espresso via-espresso/60 to-transparent"></div>
+          <div class="relative p-gutter-xl flex items-end justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-mono text-mono-sm text-dark-secondary uppercase tracking-widest" data-design-text-token="mono-sm">ARCHIVE N° 07 / 12 · SAVONNETTE</span>
+              <h2 class="font-display text-display-md font-semibold text-ivory" data-design-text-token="display-md">Concorde Centenaire</h2>
+              <span class="font-body text-body-md text-ivory/90" data-design-text-token="body-md">17 rubis mécaniques · Boîtier bronze patiné &amp; verre saphir</span>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full bg-ivory/15 border border-champagne/40 font-mono text-mono-sm text-ivory tabular-nums shrink-0" data-design-text-token="mono-sm">640 €</span>
+          </div>
+        </article>
+
+        <div class="col-span-12 lg:col-span-5 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col justify-between gap-6">
+          <div class="flex flex-col gap-3">
+            <span class="font-label text-label-md text-light-on-surface-variant uppercase tracking-widest" data-design-text-token="label-md">Dossier de Provenance</span>
+            <h3 class="font-headline text-headline-lg font-semibold text-espresso" data-design-text-token="headline-lg">Attribution sur-mesure</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Chaque pièce du Coffre d&#39;Archives est vérifiée par notre maître horloger, numérotée au poinçon et scellée à la cire bordeaux avant expédition sécurisée.
+            </p>
+          </div>
+
+          <dl class="flex flex-col gap-3 py-4 border-y border-light-outline-variant">
+            <div class="flex items-center justify-between">
+              <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Tirage limité</dt>
+              <dd class="font-mono text-mono-sm text-espresso tabular-nums" data-design-text-token="mono-sm">12 exemplaires · Paris</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Gravure d&#39;atelier</dt>
+              <dd class="font-mono text-mono-sm text-espresso" data-design-text-token="mono-sm">Offerte · Pointe diamant</dd>
+            </div>
+            <div class="flex items-center justify-between">
+              <dt class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Certificat</dt>
+              <dd class="font-mono text-mono-sm text-espresso" data-design-text-token="mono-sm">Signé &amp; numéroté</dd>
+            </div>
+          </dl>
+
+          <div class="flex flex-col gap-2.5">
+            <button type="button" data-archive="Concorde Centenaire N° 07/12" class="reserve-archive w-full py-3 rounded-full bg-espresso text-ivory hover:bg-light-secondary font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Demander l&#39;attribution privée</span>
+            </button>
+            <a href="../desktop-atelier-workspace/AtelierSalonPriveWorkspace.html" class="w-full py-2.5 rounded-full bg-ivory border border-light-outline-variant hover:border-champagne text-center font-label text-label-md text-espresso transition-colors duration-state-change" data-design-text-token="label-md">
+              Consulter le Personal Shopper
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- CURATED ARCHIVE COLLECTION GRID -->
+      <section aria-labelledby="archive-grid-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-light-outline-variant pb-4">
+          <div>
+            <span class="font-label text-label-md text-light-on-surface-variant uppercase tracking-widest" data-design-text-token="label-md">Sélection Conservée</span>
+            <h2 id="archive-grid-heading" class="font-display text-display-md font-semibold text-espresso mt-1" data-design-text-token="display-md">Pièces numérotées du coffre</h2>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">6 séries disponibles</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-xl">
+          <!-- Card 1 -->
+          <article data-vault-cat="coffrets" class="vault-card flex flex-col gap-3 group">
+            <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-espresso">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBqOl5mkqqaQfkJgnMCuOUz6vOfSA71PIm7xiCnuh08q47y3oSsfIR5pt256lMomW8psIHnvvG2-mqD6BnGDYIGwo4_SKhkEw_EK8VUdUhaKE32Yl7Shmv6eUUaJn2iH6d4G_SPwefKf4J_UY7jWw1KMMKMIRoIkF0Bi6EiE5tibfiwG2COV3dZ4hIvWeCpwwr16Havj5Zf6GrQEFnYCASa8qMJHLDWWrZPEVUcReP3ReZRNHr7KpJBCGc" alt="Coffret Série Diplomatique" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ivory/95 text-espresso font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">N° 03 / 10</span>
+            </div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-headline text-title-lg font-semibold text-espresso" data-design-text-token="title-lg">Coffret Série Diplomatique</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Acajou massif, montre &amp; briquet assortis</p>
+              </div>
+              <span class="font-mono text-mono-sm text-espresso tabular-nums shrink-0 pt-1" data-design-text-token="mono-sm">420 €</span>
+            </div>
+            <button type="button" data-archive="Coffret Série Diplomatique N° 03/10" class="reserve-archive self-start px-4 py-1.5 rounded-full bg-light-surface-container-low hover:bg-espresso text-espresso hover:text-ivory border border-light-outline-variant font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Retenir au dossier</button>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-vault-cat="atelier" class="vault-card flex flex-col gap-3 group">
+            <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-espresso">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsdnWz98RzQocCBsZjofgEAlHyHjKmbhgSl6sliywOiqHdBdfTJQTTj7oEDuS3jnUbhNXnujJIdM2oxuMK53mGxjRN6AX0L8mdi0ijrzYHeedU2CtONHJBLtVmkq6OEqgVy6uyG48Z7eO3MHAfUrJXwfJUq8FR99SaZ-saxLhDDQX1gqhHJGKR1FkLeB8OLqmOrXD2z3LkWm02O7_Z7ew8xGi7FnPnc6R4mxRO6f43Gsy6O5bvTMc4" alt="Briquet Guilloché Or Champagne" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ivory/95 text-espresso font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">N° 14 / 25</span>
+            </div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-headline text-title-lg font-semibold text-espresso" data-design-text-token="title-lg">Briquet Guilloché Champagne</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Laiton massif ciselé à Paris</p>
+              </div>
+              <span class="font-mono text-mono-sm text-espresso tabular-nums shrink-0 pt-1" data-design-text-token="mono-sm">245 €</span>
+            </div>
+            <button type="button" data-archive="Briquet Guilloché Champagne N° 14/25" class="reserve-archive self-start px-4 py-1.5 rounded-full bg-light-surface-container-low hover:bg-espresso text-espresso hover:text-ivory border border-light-outline-variant font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Retenir au dossier</button>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-vault-cat="atelier" class="vault-card flex flex-col gap-3 group">
+            <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-espresso">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD_i3K5Sf-zjjwKuwcFto1NQat57XxghhnzqbvI4NofTl3I_z8qiSJlz074tLIESzJ72S2GP4VnumhNZpkRharRg4IhPMRXj1EVdu2GX20HPHrGxq33ZO6epCRjhaxW7SMhBqRIf54bIoaD0lyHX9tNF0R3UYuRzXVMxrR5vvcu9GgYFKlWVsM6GU8TXmwmLw4LQPUPD7_i2B08sSHizrirFb0frxVZz4CjoXN_Kmngg-uLrYSUjLz1eVNo1w" alt="Plume Montparnasse Laque Noire" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ivory/95 text-espresso font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">N° 09 / 20</span>
+            </div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-headline text-title-lg font-semibold text-espresso" data-design-text-token="title-lg">Plume Montparnasse Laque</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Plume or 18 carats &amp; bague gravée</p>
+              </div>
+              <span class="font-mono text-mono-sm text-espresso tabular-nums shrink-0 pt-1" data-design-text-token="mono-sm">290 €</span>
+            </div>
+            <button type="button" data-archive="Plume Montparnasse Laque N° 09/20" class="reserve-archive self-start px-4 py-1.5 rounded-full bg-light-surface-container-low hover:bg-espresso text-espresso hover:text-ivory border border-light-outline-variant font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Retenir au dossier</button>
+          </article>
+
+          <!-- Card 4 -->
+          <article data-vault-cat="coffrets" class="vault-card flex flex-col gap-3 group">
+            <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-espresso">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDaUzAmjJCtaKIl8YLWW8sMrfOjy3VdzrS5lvNQOFWJoMAqbCpkBElVGBvPVFdavXsN3ugviWqePhomJHw0k-CgtZ74EYHWMY1P_9wSIHvrRuJ-bAD_qzYfv6dXDuahAsXd7tJ2TUlAoU6VPg0Eh44vjHeXvuTUlURsMKLywQVupYxTgUORWETZUYiTRBX40lB-jTdbkOqP9MEd1gb-6bp-nBrjDYnX3rSfyAKxRkG3Vuc-RGmp" alt="Flasque Saint-Germain Sellier" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ivory/95 text-espresso font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">N° 11 / 30</span>
+            </div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-headline text-title-lg font-semibold text-espresso" data-design-text-token="title-lg">Flasque Saint-Germain Sellier</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Cuir pleine fleur patiné main</p>
+              </div>
+              <span class="font-mono text-mono-sm text-espresso tabular-nums shrink-0 pt-1" data-design-text-token="mono-sm">195 €</span>
+            </div>
+            <button type="button" data-archive="Flasque Saint-Germain Sellier N° 11/30" class="reserve-archive self-start px-4 py-1.5 rounded-full bg-light-surface-container-low hover:bg-espresso text-espresso hover:text-ivory border border-light-outline-variant font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Retenir au dossier</button>
+          </article>
+
+          <!-- Card 5 -->
+          <article data-vault-cat="horlogerie" class="vault-card flex flex-col gap-3 group">
+            <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-espresso">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDBeboceQwDEgJ1vu1oFbgm2Eq128WfwjdhFQ3Jq4YdNpIKGLg30Eeyvt_NHVdXAMwvlao9HEeDi6iGorYXTMMn_-iXtTqrZYIIk3sm-Islq_S7298Bf9FZLFF-8d7zKJptFipoOn2-tiIg4DV1v59aBbw26Bp3XxFGd-YULDfdZ53UzokpG185Bmm_t_Ng0DjutBMnwX8SmUPwLNezHChhFO8CwDFr19sT8K2qzPVcR3TllYiakBVohuNuxA" alt="Parure Albert et Onyx" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ivory/95 text-espresso font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">N° 05 / 15</span>
+            </div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-headline text-title-lg font-semibold text-espresso" data-design-text-token="title-lg">Parure Albert &amp; Onyx</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Chaîne double maillon &amp; boutons</p>
+              </div>
+              <span class="font-mono text-mono-sm text-espresso tabular-nums shrink-0 pt-1" data-design-text-token="mono-sm">165 €</span>
+            </div>
+            <button type="button" data-archive="Parure Albert &amp; Onyx N° 05/15" class="reserve-archive self-start px-4 py-1.5 rounded-full bg-light-surface-container-low hover:bg-espresso text-espresso hover:text-ivory border border-light-outline-variant font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Retenir au dossier</button>
+          </article>
+
+          <!-- Card 6 -->
+          <article data-vault-cat="atelier" class="vault-card flex flex-col gap-3 group">
+            <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-espresso">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAapwEmp3kqUU_TNk6FyLUPk_I5XM_FkzqzQozF6M7nt8MEX7QlaR2Do0_BxXpRpReaN4RuoSXgLbqrNbEgPejfwI8yX8AU_d5JRbiY71vpwxN3a37ZeDjJ5HWF8bTV1scKjNk-zNszYvvz6JmooA35TYhIvr1q5kILTnI39_XjEaq1G7kkpgoTI85B4vf2LUnalxRzdwiGopQXiG9br5vAy3hyM4-nPpI5C2_Ds1kHHaeM9VbTDUMsYqhxSA" alt="Monogramme d&#39;Orfèvre Sur-Mesure" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter">
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-ivory/95 text-espresso font-mono text-mono-sm" data-design-text-token="mono-sm">Sur commande</span>
+            </div>
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <h3 class="font-headline text-title-lg font-semibold text-espresso" data-design-text-token="title-lg">Monogramme d&#39;Orfèvre</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Armoiries ou calligraphie au burin</p>
+              </div>
+              <span class="font-mono text-mono-sm text-espresso shrink-0 pt-1" data-design-text-token="mono-sm">Inclus</span>
+            </div>
+            <button type="button" data-archive="Monogramme d&#39;Orfèvre Sur-Mesure" class="reserve-archive self-start px-4 py-1.5 rounded-full bg-light-surface-container-low hover:bg-espresso text-espresso hover:text-ivory border border-light-outline-variant font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Joindre au dossier</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- PROVENANCE & ATTRIBUTION LEDGER -->
+      <section id="vault-ledger" aria-labelledby="ledger-heading" class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-xl flex flex-col gap-6">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-light-outline-variant pb-4">
+          <div>
+            <span class="font-label text-label-md text-light-on-surface-variant uppercase tracking-widest" data-design-text-token="label-md">Registre d&#39;Acquisition</span>
+            <h2 id="ledger-heading" class="font-display text-headline-lg font-semibold text-espresso mt-1" data-design-text-token="headline-lg">Certificats &amp; disponibilités</h2>
+          </div>
+          <span id="dossier-status" class="font-mono text-mono-sm text-espresso" data-design-text-token="mono-sm">1 pièce retenue dans votre dossier</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 pt-1">
+          <div class="flex flex-col gap-1.5">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">RÉF. 07/12</span>
+            <span class="font-headline text-title-lg font-semibold text-espresso" data-design-text-token="title-lg">Concorde Centenaire</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Disponible · Paris</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">RÉF. 03/10</span>
+            <span class="font-headline text-title-lg font-semibold text-espresso" data-design-text-token="title-lg">Série Diplomatique</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Disponible · 2 coffrets</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">RÉF. 14/25</span>
+            <span class="font-headline text-title-lg font-semibold text-espresso" data-design-text-token="title-lg">Guilloché Champagne</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Disponible · Gravure 48h</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">RÉF. 09/20</span>
+            <span class="font-headline text-title-lg font-semibold text-espresso" data-design-text-token="title-lg">Montparnasse Laque</span>
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Dernier exemplaire</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var bagCountEl = document.getElementById('bag-count');
+      var dossierStatus = document.getElementById('dossier-status');
+      var count = 1;
+
+      document.querySelectorAll('.reserve-archive').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          count += 1;
+          bagCountEl.textContent = String(count);
+          var name = btn.getAttribute('data-archive');
+          dossierStatus.textContent = count + ' pièces retenues · Dernière : ' + name;
+          btn.textContent = 'Retenu au dossier';
+        });
+      });
+
+      document.querySelectorAll('.vault-filter').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-vault-filter');
+          document.querySelectorAll('.vault-filter').forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'vault-filter px-4 py-1.5 rounded-full bg-espresso text-ivory font-label text-label-md transition-colors duration-state-change'
+              : 'vault-filter px-4 py-1.5 rounded-full bg-light-surface-container-low text-espresso border border-light-outline-variant hover:border-champagne font-label text-label-md transition-colors duration-state-change';
+          });
+          document.querySelectorAll('.vault-card').forEach(function (card) {
+            var cat = card.getAttribute('data-vault-cat');
+            card.classList.toggle('hidden', filter !== 'all' && cat !== filter);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
