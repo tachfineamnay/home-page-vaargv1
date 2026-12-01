@@ -19,6 +19,7 @@ export * from './commerce/CoffretComposerCard';
 export * from './commerce/EngravingStudio';
 export * from './commerce/ProductGallery';
 export * from './commerce/ProductTileCard';
+export * from './commerce/UniverseEditorialCard';
 
 export * from './conversational/ConversationThread';
 export * from './conversational/CuratedRecommendationCard';
@@ -29,3 +30,7 @@ export * from './agentic/CartProposalCard';
 export * from './agentic/GuidedDiscoverySurface';
 export * from './agentic/NewsletterConsentCard';
 export * from './agentic/SearchDiscoveryBar';
+
+export * from './concierge/ConciergeSectionNav';
+export * from './concierge/MemoryLedgerCard';
+export * from './concierge/OrderTrackingTimeline';

@@ -10,6 +10,7 @@ export type ButtonVariant =
   | 'champagne'
   | 'burgundy'
   | 'ghost'
+  | 'ghost-dark'
   | 'icon-ivory'
   | 'icon-dark'
   | 'icon-outline';
@@ -38,6 +39,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     'bg-burgundy text-ivory hover:bg-espresso focus-visible:ring-burgundy',
   ghost:
     'bg-transparent text-light-on-surface-variant hover:text-espresso hover:bg-light-surface-container-low focus-visible:ring-espresso',
+  'ghost-dark':
+    'bg-ivory/10 text-ivory border border-champagne/40 hover:bg-ivory/20 focus-visible:ring-champagne',
   'icon-ivory':
     'bg-ivory text-espresso hover:bg-champagne shadow-md focus-visible:ring-champagne',
   'icon-dark':

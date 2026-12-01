@@ -9,6 +9,10 @@ import { SalonPrivePage } from './components/SalonPrivePage';
 import { CoffreArchivesPage } from './components/CoffreArchivesPage';
 import { ProductDetailPage } from './components/ProductDetailPage';
 import { CoffretCheckoutPage } from './components/CoffretCheckoutPage';
+import { CatalogueExplorerPage } from './components/CatalogueExplorerPage';
+import { ComparatorStudioPage } from './components/ComparatorStudioPage';
+import { ConciergeSignInPage } from './components/ConciergeSignInPage';
+import { ConciergePortalPage, ConciergeTab } from './components/ConciergePortalPage';
 import {
   AgentSurfaceItem,
   AgentSurfaceRenderer,
@@ -56,6 +60,27 @@ import {
   SynchronizedThreadEntry,
   validateNewsletterSubmission,
 } from './utils/shopperEngine';
+import {
+  createOrderRecordFromCheckout,
+  CustomerOrder,
+  CustomerPreferences,
+  DEMO_MEMBER_PROFILE,
+  INITIAL_ADDRESSES,
+  INITIAL_AI_MEMORIES,
+  INITIAL_CUSTOMER_PREFERENCES,
+  INITIAL_ORDERS,
+  INITIAL_PRIVACY_STATE,
+  INITIAL_SUPPORT_CASES,
+  MemberProfile,
+  MemoryItem,
+  PrivacyState,
+  removeMemoryItem,
+  SavedAddress,
+  SupportCase,
+  toggleMemoryActive,
+  updateMemoryStatement,
+  upsertMemoryItem,
+} from './utils/conciergeEngine';
 
 const INITIAL_BAG_ITEMS: BagItem[] = [
   {
@@ -165,6 +190,18 @@ export default function App() {
   const [messages, setMessages] = useState<SynchronizedThreadEntry[]>(INITIAL_MESSAGES);
   const [storefrontSurfaces, setStorefrontSurfaces] = useState<AgentSurfaceItem[]>([]);
   const composerInputRef = useRef<HTMLInputElement | null>(null);
+
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [memberProfile, setMemberProfile] = useState<MemberProfile>(DEMO_MEMBER_PROFILE);
+  const [conciergeTab, setConciergeTab] = useState<ConciergeTab>('overview');
+  const [orders, setOrders] = useState<CustomerOrder[]>(INITIAL_ORDERS);
+  const [addresses, setAddresses] = useState<SavedAddress[]>(INITIAL_ADDRESSES);
+  const [customerPrefs, setCustomerPrefs] = useState<CustomerPreferences>(
+    INITIAL_CUSTOMER_PREFERENCES
+  );
+  const [aiMemories, setAiMemories] = useState<MemoryItem[]>(INITIAL_AI_MEMORIES);
+  const [privacyState, setPrivacyState] = useState<PrivacyState>(INITIAL_PRIVACY_STATE);
+  const [supportCases, setSupportCases] = useState<SupportCase[]>(INITIAL_SUPPORT_CASES);
 
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
@@ -486,7 +523,14 @@ export default function App() {
     const clean = text.trim();
     if (!clean) return;
     const reply = buildAgenticTurn(clean, monogram);
-    if (openDrawer && activePage === 'atelier') {
+    if (
+      openDrawer &&
+      (activePage === 'atelier' ||
+        activePage === 'catalogue' ||
+        activePage === 'comparatif' ||
+        activePage === 'produit-detail' ||
+        activePage === 'concierge')
+    ) {
       setIsWorkspaceOpen(true);
     }
     if (reply.suggestedLens) {
@@ -580,6 +624,17 @@ export default function App() {
   const activeComparatorId =
     comparatorMode === 'calibres' ? selectedCalibreId : selectedPieceCompareId;
 
+  const showPersistentShopperDock =
+    activePage === 'atelier' ||
+    activePage === 'catalogue' ||
+    activePage === 'comparatif' ||
+    activePage === 'produit-detail' ||
+    activePage === 'concierge';
+
+  const handleOpenAccount = () => {
+    handleNavigatePage(isAuthenticated ? 'concierge' : 'connexion');
+  };
+
   return (
     <div className="min-h-screen flex flex-col bg-ivory relative">
       <LiquidHeader
@@ -590,6 +645,9 @@ export default function App() {
         contextBadge={contextBadge}
         bagCount={bagCount}
         isScrolled={isScrolled}
+        isAuthenticated={isAuthenticated}
+        memberBadgeLabel="H. de Montfort"
+        onOpenAccount={handleOpenAccount}
         onOpenBag={() => setIsBagOpen(true)}
       />
 
@@ -616,6 +674,22 @@ export default function App() {
                   </button>
                 );
               })}
+              <button
+                type="button"
+                aria-pressed={false}
+                onClick={() => handleNavigatePage('catalogue')}
+                className="px-3.5 py-1.5 rounded-full font-label text-label-md whitespace-nowrap shrink-0 transition-colors cursor-pointer bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant"
+              >
+                Catalogue
+              </button>
+              <button
+                type="button"
+                aria-pressed={false}
+                onClick={() => handleNavigatePage('comparatif')}
+                className="px-3.5 py-1.5 rounded-full font-label text-label-md whitespace-nowrap shrink-0 transition-colors cursor-pointer bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant"
+              >
+                Comparatif
+              </button>
               <button
                 type="button"
                 aria-pressed={false}
@@ -647,6 +721,30 @@ export default function App() {
                 className="px-3.5 py-1.5 rounded-full font-label text-label-md whitespace-nowrap shrink-0 transition-colors cursor-pointer bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant"
               >
                 Tout l&apos;atelier
+              </button>
+              <button
+                type="button"
+                aria-pressed={activePage === 'catalogue'}
+                onClick={() => handleNavigatePage('catalogue')}
+                className={`px-3.5 py-1.5 rounded-full font-label text-label-md whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  activePage === 'catalogue'
+                    ? 'bg-espresso text-ivory'
+                    : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant'
+                }`}
+              >
+                Catalogue
+              </button>
+              <button
+                type="button"
+                aria-pressed={activePage === 'comparatif'}
+                onClick={() => handleNavigatePage('comparatif')}
+                className={`px-3.5 py-1.5 rounded-full font-label text-label-md whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  activePage === 'comparatif'
+                    ? 'bg-espresso text-ivory'
+                    : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant'
+                }`}
+              >
+                Comparatif
               </button>
               {activePage === 'design-system' && (
                 <button
@@ -729,6 +827,181 @@ export default function App() {
           onJumpToEngraving={() => handleNavigatePage('atelier', 'atelier-gravure')}
           onBackToAtelier={() => handleNavigatePage('atelier', 'atelier-top')}
         />
+      ) : activePage === 'catalogue' ? (
+        <CatalogueExplorerPage
+          activeFamily={activeFamily}
+          onSelectFamily={setActiveFamily}
+          activeCollection={activeCollection}
+          onSelectCollection={setActiveCollection}
+          searchQuery={searchQuery}
+          onChangeSearchQuery={setSearchQuery}
+          guidedAnswers={guidedAnswers}
+          onInspectPiece={(piece) => setInspectedPiece(piece)}
+          onOpenPieceDetail={handleOpenPieceDetail}
+          onRetainPiece={handleRetainPiece}
+          onSelectForEngraving={handleSelectForEngraving}
+          onAskShopper={(q) => handleSendShopperMessage(q, true)}
+          onOpenComparator={() => handleNavigatePage('comparatif')}
+          onOpenSalonPrive={() => handleNavigatePage('salon-prive')}
+          onBackToAtelier={() => handleNavigatePage('atelier', 'atelier-top')}
+          onNotify={(msg) => setToastMessage(msg)}
+        />
+      ) : activePage === 'comparatif' ? (
+        <ComparatorStudioPage
+          crossUniverseColumns={CROSS_UNIVERSE_COMPARATOR}
+          selectedCalibreId={selectedCalibreId}
+          onSelectCalibre={(id) => setSelectedCalibreId(id)}
+          targetPieceName={targetPiece}
+          onSelectTargetPiece={handleSelectComposerPiece}
+          monogram={monogram}
+          onChangeMonogram={setMonogram}
+          engravingStyle={engravingStyle}
+          onChangeEngravingStyle={setEngravingStyle}
+          engravingPlacement={engravingPlacement}
+          onChangeEngravingPlacement={setEngravingPlacement}
+          engravingSaved={engravingSaved}
+          onApplyEngraving={handleApplyEngraving}
+          coffretChecked={coffretChecked}
+          onToggleCoffretOption={(id, checked) =>
+            setCoffretChecked((prev) => ({ ...prev, [id]: checked }))
+          }
+          onValidateCoffret={handleValidateCoffret}
+          onInspectPiece={(piece) => handleOpenPieceDetail(piece)}
+          onRetainPiece={handleRetainPiece}
+          onOpenSalonPrive={() => handleNavigatePage('salon-prive')}
+          onBackToAtelier={() => handleNavigatePage('atelier', 'atelier-top')}
+          onNotify={(msg) => setToastMessage(msg)}
+        />
+      ) : activePage === 'connexion' ? (
+        <ConciergeSignInPage
+          onAuthenticated={(signedEmail) => {
+            setMemberProfile((prev) => ({ ...prev, email: signedEmail }));
+            setIsAuthenticated(true);
+            setConciergeTab('overview');
+            handleNavigatePage('concierge');
+            setToastMessage('Bienvenue dans votre conciergerie Saint-Honoré');
+          }}
+          onBackToAtelier={() => handleNavigatePage('atelier', 'atelier-top')}
+          onNotify={(msg) => setToastMessage(msg)}
+        />
+      ) : activePage === 'concierge' ? (
+        <ConciergePortalPage
+          activeTab={conciergeTab}
+          onSelectTab={setConciergeTab}
+          profile={memberProfile}
+          orders={orders}
+          addresses={addresses}
+          onAddAddress={(addr) => {
+            const created: SavedAddress = {
+              ...addr,
+              id: `addr-${Date.now()}`,
+            };
+            setAddresses((prev) => [...prev, created]);
+          }}
+          onSetPrimaryAddress={(id) => {
+            setAddresses((prev) =>
+              prev.map((a) => ({ ...a, isPrimary: a.id === id }))
+            );
+            setToastMessage('Lieu de remise principal mis à jour');
+          }}
+          onRemoveAddress={(id) => {
+            setAddresses((prev) => prev.filter((a) => a.id !== id));
+            setToastMessage('Adresse retirée de votre carnet');
+          }}
+          onRestoreDemoAddresses={() => {
+            setAddresses(INITIAL_ADDRESSES);
+            setToastMessage('Adresses de démonstration restaurées');
+          }}
+          preferences={customerPrefs}
+          onSavePreferences={(next) => {
+            setCustomerPrefs(next);
+            setMonogram(next.defaultMonogram);
+            setEngravingStyle(next.engravingStyle);
+            setEngravingPlacement(next.engravingPlacement);
+            setToastMessage('Préférences synchronisées avec l’Atelier Sur-Mesure');
+          }}
+          memories={aiMemories}
+          onAddMemory={(category, statement) =>
+            setAiMemories((prev) => upsertMemoryItem(prev, category, statement))
+          }
+          onUpdateMemory={(id, nextStatement) => {
+            setAiMemories((prev) => updateMemoryStatement(prev, id, nextStatement));
+            setToastMessage('Repère du Personal Shopper corrigé');
+          }}
+          onToggleMemory={(id) =>
+            setAiMemories((prev) => toggleMemoryActive(prev, id))
+          }
+          onDeleteMemory={(id) => {
+            setAiMemories((prev) => removeMemoryItem(prev, id));
+            setToastMessage('Repère effacé de la mémoire');
+          }}
+          onClearMemories={() => {
+            setAiMemories([]);
+            setToastMessage('Mémoire du Personal Shopper effacée');
+          }}
+          privacyState={privacyState}
+          onUpdatePrivacy={setPrivacyState}
+          supportCases={supportCases}
+          onCreateSupportCase={(subject, body, orderRef) => {
+            const newCase: SupportCase = {
+              id: `case-${Date.now()}`,
+              reference: `CONC-${Math.floor(700 + Math.random() * 290)}`,
+              subject,
+              orderRef,
+              status: 'en-cours',
+              statusLabel: 'Transmis à Paris',
+              updatedAt: 'À l’instant',
+              priorityLabel: 'Conciergerie Paris',
+              messages: [
+                {
+                  id: `msg-${Date.now()}`,
+                  author: 'Vous',
+                  timestamp: 'À l’instant',
+                  body,
+                },
+                {
+                  id: `msg-${Date.now() + 1}`,
+                  author: 'Conciergerie Paris',
+                  timestamp: 'Réception confirmée',
+                  body: 'Votre message a bien été reçu par notre concierge rue Saint-Honoré. Réponse personnalisée sous 2h ouvrées.',
+                },
+              ],
+            };
+            setSupportCases((prev) => [newCase, ...prev]);
+          }}
+          onReplySupportCase={(caseId, body) => {
+            setSupportCases((prev) =>
+              prev.map((sc) =>
+                sc.id === caseId
+                  ? {
+                      ...sc,
+                      updatedAt: 'À l’instant',
+                      messages: [
+                        ...sc.messages,
+                        {
+                          id: `reply-${Date.now()}`,
+                          author: 'Vous',
+                          timestamp: 'À l’instant',
+                          body,
+                        },
+                      ],
+                    }
+                  : sc
+              )
+            );
+            setToastMessage('Réponse ajoutée au dossier d’assistance');
+          }}
+          shopperMessages={messages}
+          onOpenSalonPrive={() => handleNavigatePage('salon-prive')}
+          onOpenCatalogue={() => handleNavigatePage('catalogue')}
+          onBackToAtelier={() => handleNavigatePage('atelier', 'atelier-top')}
+          onSignOut={() => {
+            setIsAuthenticated(false);
+            handleNavigatePage('connexion');
+            setToastMessage('Session membre déconnectée');
+          }}
+          onNotify={(msg) => setToastMessage(msg)}
+        />
       ) : activePage === 'coffre-archives' ? (
         <CoffreArchivesPage
           monogram={monogram}
@@ -773,7 +1046,18 @@ export default function App() {
           onRemoveItem={(id) => {
             setBagItems((prev) => prev.filter((item) => item.id !== id));
           }}
-          onConfirmOrder={({ orderNumber, total }) => {
+          onConfirmOrder={({ orderNumber, total, deliveryMode }) => {
+            const newOrder = createOrderRecordFromCheckout({
+              orderNumber,
+              total,
+              deliveryMode,
+              items: bagItems,
+              activeMonogram: monogram,
+              addressSummary: addresses.find((a) => a.isPrimary)
+                ? `${addresses.find((a) => a.isPrimary)?.line1}, ${addresses.find((a) => a.isPrimary)?.postalCode} ${addresses.find((a) => a.isPrimary)?.city}`
+                : undefined,
+            });
+            setOrders((prev) => [newOrder, ...prev]);
             setBagItems([]);
             setToastMessage(`Dossier ${orderNumber} enregistré (${total} €)`);
           }}
@@ -873,25 +1157,40 @@ export default function App() {
                     >
                       03 · Gravure Paris
                     </a>
-                    <a
-                      href="#catalogue-tiles"
-                      className="font-label text-label-md hover:text-espresso transition-colors whitespace-nowrap"
+                    <button
+                      type="button"
+                      onClick={() => handleNavigatePage('catalogue')}
+                      className="font-label text-label-md hover:text-espresso transition-colors whitespace-nowrap cursor-pointer"
                     >
-                      04 · Catalogue
-                    </a>
+                      04 · Catalogue Univers
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleNavigatePage('comparatif')}
+                      className="font-label text-label-md hover:text-espresso transition-colors whitespace-nowrap cursor-pointer"
+                    >
+                      05 · Comparatif
+                    </button>
                     <button
                       type="button"
                       onClick={() => handleOpenPieceDetail(BENTO_PIECES[0])}
                       className="font-label text-label-md hover:text-espresso transition-colors whitespace-nowrap cursor-pointer"
                     >
-                      05 · Fiche Opéra
+                      06 · Fiche Opéra
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleOpenAccount}
+                      className="font-label text-label-md hover:text-espresso transition-colors whitespace-nowrap cursor-pointer"
+                    >
+                      07 · Espace Privé
                     </button>
                     <button
                       type="button"
                       onClick={() => handleNavigatePage('design-system')}
                       className="font-label text-label-md hover:text-espresso transition-colors whitespace-nowrap cursor-pointer"
                     >
-                      06 · Design System
+                      08 · Design System
                     </button>
                   </div>
                 </div>
@@ -1438,34 +1737,40 @@ export default function App() {
               onNotify={(msg) => setToastMessage(msg)}
             />
           </main>
-
-          <SalonPrive
-            isScrolled={isScrolled}
-            isWorkspaceOpen={isWorkspaceOpen}
-            onToggleWorkspace={() => setIsWorkspaceOpen((prev) => !prev)}
-            onCloseWorkspace={() => setIsWorkspaceOpen(false)}
-            onOpenFullPage={() => handleNavigatePage('salon-prive')}
-            messages={messages}
-            onSendMessage={(text) => handleSendShopperMessage(text, true)}
-            inputRef={composerInputRef}
-            onInspectPiece={(piece) => setInspectedPiece(piece)}
-            onRetainPiece={handleRetainPiece}
-            guidedAnswers={guidedAnswers}
-            onSelectGuidedAnswer={handleSelectGuidedAnswer}
-            selectedCalibreId={selectedCalibreId}
-            onSelectCalibre={(id) => setSelectedCalibreId(id)}
-            onConfirmProposal={handleConfirmProposal}
-            onDismissProposal={handleDismissProposal}
-            onApplyEngravingPreset={(mono) => {
-              setMonogram(mono);
-              setToastMessage(`Monogramme « ${mono} » appliqué`);
-            }}
-            onJumpToEngraving={() => {
-              setIsWorkspaceOpen(false);
-              document.getElementById('atelier-gravure')?.scrollIntoView({ behavior: 'smooth' });
-            }}
-          />
         </>
+      )}
+
+      {showPersistentShopperDock && (
+        <SalonPrive
+          isScrolled={isScrolled}
+          isWorkspaceOpen={isWorkspaceOpen}
+          onToggleWorkspace={() => setIsWorkspaceOpen((prev) => !prev)}
+          onCloseWorkspace={() => setIsWorkspaceOpen(false)}
+          onOpenFullPage={() => handleNavigatePage('salon-prive')}
+          messages={messages}
+          onSendMessage={(text) => handleSendShopperMessage(text, true)}
+          inputRef={composerInputRef}
+          onInspectPiece={(piece) => setInspectedPiece(piece)}
+          onRetainPiece={handleRetainPiece}
+          guidedAnswers={guidedAnswers}
+          onSelectGuidedAnswer={handleSelectGuidedAnswer}
+          selectedCalibreId={selectedCalibreId}
+          onSelectCalibre={(id) => setSelectedCalibreId(id)}
+          onConfirmProposal={handleConfirmProposal}
+          onDismissProposal={handleDismissProposal}
+          onApplyEngravingPreset={(mono) => {
+            setMonogram(mono);
+            setToastMessage(`Monogramme « ${mono} » appliqué`);
+          }}
+          onJumpToEngraving={() => {
+            setIsWorkspaceOpen(false);
+            if (activePage === 'atelier') {
+              document.getElementById('atelier-gravure')?.scrollIntoView({ behavior: 'smooth' });
+            } else {
+              handleNavigatePage('comparatif');
+            }
+          }}
+        />
       )}
 
       <CoffretDrawer
@@ -1500,7 +1805,7 @@ export default function App() {
       <AtelierToast
         message={toastMessage}
         bottomOffsetClass={
-          activePage === 'atelier'
+          showPersistentShopperDock
             ? isWorkspaceOpen
               ? 'top-20 bottom-auto'
               : 'bottom-24'

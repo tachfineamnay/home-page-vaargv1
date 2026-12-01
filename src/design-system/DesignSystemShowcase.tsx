@@ -28,6 +28,10 @@ import { CartProposalCard } from './agentic/CartProposalCard';
 import { GuidedDiscoverySurface } from './agentic/GuidedDiscoverySurface';
 import { NewsletterConsentCard } from './agentic/NewsletterConsentCard';
 import { SearchDiscoveryBar } from './agentic/SearchDiscoveryBar';
+import { UniverseEditorialCard } from './commerce/UniverseEditorialCard';
+import { ConciergeSectionNav } from './concierge/ConciergeSectionNav';
+import { MemoryLedgerCard } from './concierge/MemoryLedgerCard';
+import { OrderTrackingTimeline } from './concierge/OrderTrackingTimeline';
 import {
   computeGuidedRecommendations,
   DEFAULT_GUIDED_ANSWERS,
@@ -36,6 +40,15 @@ import {
   searchAtelierCatalog,
   validateNewsletterSubmission,
 } from '../utils/shopperEngine';
+import {
+  INITIAL_AI_MEMORIES,
+  INITIAL_ORDERS,
+  MemoryItem,
+  removeMemoryItem,
+  toggleMemoryActive,
+  UNIVERSE_SHOWCASES,
+  updateMemoryStatement,
+} from '../utils/conciergeEngine';
 import { AtelierImage } from './primitives/AtelierImage';
 import { AtelierBadge } from './primitives/Badge';
 import { Button } from './primitives/Button';
@@ -79,6 +92,7 @@ type ShowcaseSectionFilter =
   | 'commerce'
   | 'conversational'
   | 'agentic'
+  | 'concierge'
   | 'states'
   | 'responsive';
 
@@ -89,6 +103,7 @@ const SECTION_TABS: { id: ShowcaseSectionFilter; label: string }[] = [
   { id: 'commerce', label: 'Commerce' },
   { id: 'conversational', label: 'Conversationnel' },
   { id: 'agentic', label: 'Agentique & A2UI' },
+  { id: 'concierge', label: 'Conciergerie & Univers' },
   { id: 'states', label: 'États' },
   { id: 'responsive', label: 'Responsive & A11y' },
 ];
@@ -178,6 +193,8 @@ export function DesignSystemShowcase({
   const [dsProposalStatus, setDsProposalStatus] = useState<'pending' | 'confirmed' | 'dismissed'>(
     'pending'
   );
+  const [dsConciergeTab, setDsConciergeTab] = useState('orders');
+  const [dsMemories, setDsMemories] = useState<MemoryItem[]>(INITIAL_AI_MEMORIES.slice(0, 2));
 
   const dsSearchResult = searchAtelierCatalog(dsSearchQuery, CATALOGUE_TILES);
   const dsGuidedRec = computeGuidedRecommendations(dsGuidedAnswers, CATALOGUE_TILES);
@@ -1165,6 +1182,88 @@ export function DesignSystemShowcase({
             onSubscribe={(email, prefs) => validateNewsletterSubmission(email, prefs)}
             onNotify={notify}
           />
+        </section>
+      )}
+
+      {/* 8. CONCIERGERIE PRIVÉE & UNIVERS */}
+      {showSection('concierge') && (
+        <section aria-labelledby="ds-concierge-heading" className="flex flex-col gap-gutter-xl">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-light-outline-variant pb-4">
+            <div>
+              <span className="font-label text-label-md text-light-secondary uppercase tracking-widest">
+                08 · Espace Membre &amp; Exploration
+              </span>
+              <h2
+                id="ds-concierge-heading"
+                className="font-display text-display-md font-semibold text-espresso mt-1"
+              >
+                Conciergerie &amp; Cartes d&apos;Univers
+              </h2>
+            </div>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => setDsMemories(INITIAL_AI_MEMORIES.slice(0, 2))}
+            >
+              Réinitialiser la mémoire démo
+            </Button>
+          </div>
+
+          <ConciergeSectionNav
+            options={[
+              { id: 'overview', label: 'Aperçu', icon: 'verified_user' },
+              { id: 'orders', label: 'Commandes', icon: 'inventory_2', count: 2 },
+              { id: 'preferences', label: 'Mémoire IA', icon: 'auto_awesome', count: dsMemories.length },
+              { id: 'support', label: 'Assistance', icon: 'support_agent', count: 2 },
+            ]}
+            activeId={dsConciergeTab}
+            onSelect={(id) => {
+              setDsConciergeTab(id);
+              notify(`Onglet conciergerie : ${id}`);
+            }}
+          />
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+            <div className="lg:col-span-6">
+              <OrderTrackingTimeline
+                orderNumber={INITIAL_ORDERS[0].orderNumber}
+                statusLabel={INITIAL_ORDERS[0].statusLabel}
+                stages={INITIAL_ORDERS[0].timeline}
+                certificateCode={INITIAL_ORDERS[0].certificateCode}
+              />
+            </div>
+
+            <div className="lg:col-span-6 flex flex-col gap-3">
+              {dsMemories.map((mem) => (
+                <MemoryLedgerCard
+                  key={mem.id}
+                  {...mem}
+                  onUpdateStatement={(id, next) =>
+                    setDsMemories((prev) => updateMemoryStatement(prev, id, next))
+                  }
+                  onToggleActive={(id) => setDsMemories((prev) => toggleMemoryActive(prev, id))}
+                  onDelete={(id) => setDsMemories((prev) => removeMemoryItem(prev, id))}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            {UNIVERSE_SHOWCASES.slice(0, 2).map((u) => (
+              <UniverseEditorialCard
+                key={u.id}
+                title={u.title}
+                subtitle={u.subtitle}
+                refCountLabel={u.refCountLabel}
+                priceSpan={u.priceSpan}
+                editorialStory={u.editorialStory}
+                craftNote={u.craftNote}
+                image={u.image}
+                onExplore={() => notify(`Exploration univers : ${u.title}`)}
+                onCompare={() => notify(`Comparaison : ${u.title}`)}
+              />
+            ))}
+          </div>
         </section>
       )}
 
